@@ -41,7 +41,7 @@ type CronFields = Record<Field, string>
 type CronLocale = 'zh-CN' | 'en'
 ```
 
-每个字段都用字符串表示。六字段表达式的 `year` 为 `''`，七字段表达式中的 `*` 表示每年。`hideComponent` 使用相同的字段名，另兼容旧拼写 `mouth`，新代码请用 `month`。
+每个字段都用字符串表示。六字段表达式的 `year` 为 `''`，七字段表达式中的 `*` 表示每年。`hideComponent` 使用相同的字段名，月份字段为 `month`。
 
 ## parseCron
 

@@ -4,7 +4,7 @@ export interface EditorProps {
   modelValue?: string
   expression?: string
   locale?: CronLocale
-  hideComponent?: readonly (Field | 'mouth')[]
+  hideComponent?: readonly Field[]
   showActions?: boolean
   showPreview?: boolean
 }

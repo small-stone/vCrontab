@@ -91,17 +91,19 @@ describe('VCrontab', () => {
     expect(editor.updates).toEqual([])
   })
 
-  it.each(['month', 'mouth'] as const)(
-    'hides %s, seconds and year while retaining their values',
-    async (month) => {
-      const editor = mount({ expression: '20 15 12 1 7 ? 2030' })
-      await editor.click(/^月/)
-      await editor.setProps({ hideComponent: ['second', month, 'year'] })
-      expect(editor.fields()).toEqual(['分钟15', '小时12', '日1', '星期?'])
-      await editor.click('每分钟')
-      expect(editor.expression()).toBe('20 * 12 1 7 ? 2030')
-    },
-  )
+  it('hides month, seconds and year while retaining their values', async () => {
+    const editor = mount({ expression: '20 15 12 1 7 ? 2030' })
+    await editor.click(/^月/)
+    await editor.setProps({ hideComponent: ['second', 'month', 'year'] })
+    expect(editor.fields()).toEqual(['分钟15', '小时12', '日1', '星期?'])
+    await editor.click('每分钟')
+    expect(editor.expression()).toBe('20 * 12 1 7 ? 2030')
+  })
+
+  it('ignores unknown field names without hiding any valid field', () => {
+    const editor = mount({ hideComponent: ['unknown'] as unknown as Props['hideComponent'] })
+    expect(editor.fields()).toEqual(['秒*', '分钟*', '小时*', '日*', '月*', '星期?', '年–'])
+  })
 
   it('resets a legacy expression in one click and leaves other instances untouched', async () => {
     const editor = mount({ modelValue: '* * 2 * * *', expression: '0 0 8 * * ?' })

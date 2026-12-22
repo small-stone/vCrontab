@@ -1,6 +1,6 @@
 {
   "name": "vcrontab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vue 3 可视化 Cron 表达式编辑器，支持 Quartz 解析、校验和执行时间预览",
   "author": "smallstone",
   "license": "MIT",

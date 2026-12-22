@@ -33,13 +33,7 @@ export function useEditor(props: EditorProps, update: (value: string) => void) {
   const current = shallowRef(external.value)
   const draft = shallowRef<string>()
   const selected = shallowRef<Field>('min')
-  const visible = computed(() =>
-    fieldOrder.filter(
-      (field) =>
-        !props.hideComponent?.includes(field) &&
-        !(field === 'month' && props.hideComponent?.includes('mouth')),
-    ),
-  )
+  const visible = computed(() => fieldOrder.filter((field) => !props.hideComponent?.includes(field)))
   const active = computed(() =>
     visible.value.includes(selected.value) ? selected.value : visible.value[0],
   )

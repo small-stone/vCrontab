@@ -33,7 +33,7 @@ app.mount('#app')
 | --- | --- |
 | 弹窗打开时传 `expression`，点击确定后回填 | 继续用 `:expression` 和 `@fill`，用 `@hide` 关闭弹窗 |
 | 编辑时希望外部表单同步更新 | 用 `v-model`，按需设置 `:show-actions="false"` |
-| 用 `hideComponent` 隐藏月份 | 使用 `:hide-component="['month']"`，仍兼容旧拼写 `mouth` |
+| 用 `hideComponent` 隐藏月份 | 使用 `:hide-component="['month']"` |
 | 需要隐藏时间预览 | 设置 `:show-preview="false"` |
 
 旧示例中的 `:visible.sync` 属于弹窗组件。Vue 3 下可按所用弹窗的 API 绑定可见状态，或直接参考 [原生弹窗示例](guide.md)。
