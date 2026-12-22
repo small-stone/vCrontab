@@ -1,5 +1,7 @@
 var e=`# 从 0.x 迁移到 1.x
 
+**简体中文** · [English](en/migration.md)
+
 1.x 面向 Vue 3.3 及以上的 3.x 项目。升级前先确认宿主应用已经迁移到 Vue 3。原来使用 \`expression\`、\`fill\` 和 \`hide\` 的弹窗可以继续沿用这些接口。
 
 ## 更新依赖和样式

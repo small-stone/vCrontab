@@ -4,11 +4,9 @@
 
 Build a cron schedule one field at a time or paste an existing expression into this Vue 3 editor. Preview the next five runs as you edit. vCrontab includes English and Chinese interfaces, ships with TypeScript declarations, and works without a UI library.
 
-[Live demo](https://small-stone.github.io/vCrontab/dist/) · [Example schedules](https://small-stone.github.io/vCrontab/dist/#/examples)
+[Live demo](https://small-stone.github.io/vCrontab/dist/?lang=en) · [Example schedules](https://small-stone.github.io/vCrontab/dist/?lang=en#/examples) · [Getting started](docs/en/guide.md) · [Component and function API](docs/en/api.md) · [Cron syntax](docs/en/syntax.md) · [Migrating from 0.x](docs/en/migration.md)
 
-**Guides in Chinese** · [Getting started](docs/guide.md) · [Component and function API](docs/api.md) · [Cron syntax](docs/syntax.md) · [Migrating from 0.x](docs/migration.md)
-
-[![The English vCrontab editor showing a schedule that runs every 15 minutes and the next five run times](assets/vcrontab-en.png)](https://small-stone.github.io/vCrontab/dist/)
+[![The English vCrontab editor showing a schedule that runs every 15 minutes and the next five run times](assets/vcrontab-en.png)](https://small-stone.github.io/vCrontab/dist/?lang=en)
 
 ## Use with Vue
 
@@ -33,7 +31,7 @@ const cron = ref('0 30 9 ? * MON-FRI')
 </template>
 ```
 
-This schedule runs at 09:30 Monday through Friday. With `v-model`, the parent receives each valid change. To save only when the user clicks **Confirm**, pass the saved value through `:expression`, save the result in `@fill`, and close the dialog in `@hide`.
+This schedule runs at 09:30 Monday through Friday. With `v-model`, the parent receives each valid change. To save only when the user clicks **Confirm**, pass the saved value through `:expression`, save the result in `@fill`, and close the dialog in `@hide`. See the [dialog example](docs/en/guide.md#save-on-confirmation-in-a-dialog).
 
 ## Props and events
 

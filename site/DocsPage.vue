@@ -1,34 +1,34 @@
 <script setup lang="ts">
 import { computed, onUnmounted, shallowRef, watch } from 'vue'
 import MarkdownIt from 'markdown-it'
+import type { CronLocale } from '../src'
+import { messages } from './i18n'
 
-const props = defineProps<{ page: string }>()
-const pages = [
-  { key: 'guide', title: '快速开始', load: () => import('../docs/guide.md?raw') },
-  { key: 'api', title: '组件 API', load: () => import('../docs/api.md?raw') },
-  { key: 'syntax', title: 'Cron 语法', load: () => import('../docs/syntax.md?raw') },
-  { key: 'migration', title: '迁移指南', load: () => import('../docs/migration.md?raw') },
-]
-const current = computed(() => pages.find((item) => item.key === props.page) ?? pages[0])
+const props = defineProps<{ page: string; locale: CronLocale }>()
+const t = computed(() => messages[props.locale])
+const pages = ['guide', 'api', 'syntax', 'migration'] as const
+const current = computed(() => pages.find((key) => key === props.page) ?? pages[0])
 const index = computed(() => pages.indexOf(current.value))
+const sources = import.meta.glob<string>('../docs/**/*.md', { query: '?raw', import: 'default' })
 
 const md = new MarkdownIt({ html: false })
 md.renderer.rules.link_open = (tokens, i, options, _env, renderer) => {
   const token = tokens[i]
-  const target = pages.find((item) => token.attrGet('href') === item.key + '.md')
-  if (target) token.attrSet('href', '#/docs/' + target.key)
+  const target = pages.find((key) => token.attrGet('href') === key + '.md')
+  if (target) token.attrSet('href', '#/docs/' + target)
   return renderer.renderToken(tokens, i, options)
 }
 md.renderer.rules.table_open = () => '<div class="table-wrap"><table>'
 md.renderer.rules.table_close = () => '</table></div>'
 
 type Block = { html: string } | { language: string; code: string }
-const languages: Record<string, string> = { vue: 'Vue', ts: 'TypeScript', bash: '终端', text: 'Cron' }
+const languages: Record<string, string> = { vue: 'Vue', ts: 'TypeScript', text: 'Cron' }
 
 // Render prose from the bundled Markdown only. Keep code as text for display and copying.
 function renderDocument(source: string) {
   const env = {}
-  const tokens = md.parse(source, env)
+  // The site header replaces the language links used when reading Markdown on GitHub.
+  const tokens = md.parse(source.replace(/^\*\*(?:简体中文|English)\*\* · .+$/m, ''), env)
   const result: Block[] = []
   let start = 0
   function renderProse(end: number) {
@@ -37,7 +37,10 @@ function renderDocument(source: string) {
   tokens.forEach((token, i) => {
     if (token.type !== 'fence' || token.level !== 0) return
     renderProse(i)
-    result.push({ language: languages[token.info] ?? token.info, code: token.content.trimEnd() })
+    result.push({
+      language: token.info === 'bash' ? t.value.terminal : (languages[token.info] ?? token.info),
+      code: token.content.trimEnd(),
+    })
     start = i + 1
   })
   renderProse(tokens.length)
@@ -51,8 +54,8 @@ let timer: ReturnType<typeof setTimeout>
 onUnmounted(() => clearTimeout(timer))
 
 watch(
-  current,
-  async (doc, _, onCleanup) => {
+  [current, () => props.locale],
+  async ([doc, locale], _, onCleanup) => {
     let cancelled = false
     onCleanup(() => {
       cancelled = true
@@ -61,8 +64,9 @@ watch(
     blocks.value = []
     error.value = false
     try {
-      const source = await doc.load()
-      if (!cancelled) blocks.value = renderDocument(source.default)
+      const folder = locale === 'en' ? '../docs/en/' : '../docs/'
+      const source = await sources[folder + doc + '.md']()
+      if (!cancelled) blocks.value = renderDocument(source)
     } catch {
       if (!cancelled) error.value = true
     }
@@ -72,13 +76,13 @@ watch(
 
 async function copyCode(code: string, id: number, event: MouseEvent) {
   const button = event.currentTarget as HTMLButtonElement
-  let message = '已复制'
+  let message = t.value.copied
   try {
     await navigator.clipboard.writeText(code)
   } catch {
     const element = button.closest('figure')?.querySelector('code')
     if (element) window.getSelection()?.selectAllChildren(element)
-    message = '请手动复制'
+    message = t.value.manual
   }
   if (!button.isConnected) return
   clearTimeout(timer)
@@ -91,18 +95,18 @@ async function copyCode(code: string, id: number, event: MouseEvent) {
 
 <template>
   <div class="docs">
-    <nav class="sidebar" aria-label="文档目录">
+    <nav class="sidebar" :aria-label="t.contents">
       <a
         v-for="item in pages"
-        :key="item.key"
-        :href="'#/docs/' + item.key"
+        :key="item"
+        :href="'#/docs/' + item"
         :aria-current="item === current ? 'page' : undefined"
-        >{{ item.title }}</a
+        >{{ t.pages[item] }}</a
       >
     </nav>
     <article class="article">
-      <p v-if="error" role="alert">文档加载失败，请刷新页面重试。</p>
-      <p v-else-if="!blocks.length" role="status">正在加载文档…</p>
+      <p v-if="error" role="alert">{{ t.error }}</p>
+      <p v-else-if="!blocks.length" role="status">{{ t.loading }}</p>
       <template v-for="(block, i) in blocks" :key="i">
         <div v-if="'html' in block" class="prose" v-html="block.html"></div>
         <figure v-else class="example">
@@ -123,18 +127,18 @@ async function copyCode(code: string, id: number, event: MouseEvent) {
                 <rect x="8" y="8" width="13" height="13" rx="2" />
                 <path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" />
               </svg>
-              {{ notice?.id === i ? notice.message : '复制代码' }}
+              {{ notice?.id === i ? notice.message : t.copy }}
             </button>
           </figcaption>
           <pre tabindex="0"><code>{{ block.code }}</code></pre>
         </figure>
       </template>
-      <nav v-if="blocks.length" class="pager" aria-label="相邻文档">
-        <a v-if="index > 0" :href="'#/docs/' + pages[index - 1].key">
-          <span>上一篇</span>{{ pages[index - 1].title }}
+      <nav v-if="blocks.length" class="pager" :aria-label="t.pager">
+        <a v-if="index > 0" :href="'#/docs/' + pages[index - 1]">
+          <span>{{ t.previous }}</span>{{ t.pages[pages[index - 1]] }}
         </a>
-        <a v-if="index + 1 < pages.length" class="next" :href="'#/docs/' + pages[index + 1].key">
-          <span>下一篇</span>{{ pages[index + 1].title }}
+        <a v-if="index + 1 < pages.length" class="next" :href="'#/docs/' + pages[index + 1]">
+          <span>{{ t.next }}</span>{{ t.pages[pages[index + 1]] }}
         </a>
       </nav>
     </article>
@@ -294,6 +298,7 @@ async function copyCode(code: string, id: number, event: MouseEvent) {
 }
 .pager {
   display: flex;
+  gap: 16px;
   justify-content: space-between;
   padding-top: 24px;
   margin-top: 48px;

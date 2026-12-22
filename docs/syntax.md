@@ -1,5 +1,7 @@
 # Cron 语法
 
+**简体中文** · [English](en/syntax.md)
+
 vCrontab 支持 Quartz 风格的常用语法。每条表达式有 6 个必填字段和 1 个可选的年份，字段之间用空白分隔。
 
 ```text

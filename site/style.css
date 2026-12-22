@@ -131,6 +131,21 @@ button {
   width: 21px;
   height: 21px;
 }
+.utilities .locale-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 56px;
+  height: 36px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.utilities .locale-switch svg {
+  width: 18px;
+  height: 18px;
+}
 .mast nav a:hover,
 .utilities > *:hover,
 footer a:hover {
@@ -146,6 +161,7 @@ footer a:hover {
   position: relative;
   z-index: 1;
   padding: 32px 0;
+  width: 59%;
 }
 .intro h1 {
   font-size: clamp(38px, 4vw, 52px);
@@ -333,6 +349,10 @@ footer svg {
     top: 31%;
     right: -4%;
   }
+  .hero:lang(en) .art {
+    width: 39%;
+    top: 80px;
+  }
   .chips {
     gap: 7px;
     font-size: 12px;
@@ -344,8 +364,17 @@ footer svg {
     font-size: 12px;
   }
 }
+@media (max-width: 380px) {
+  .version {
+    display: none;
+  }
+  .utilities {
+    gap: 12px;
+    padding-left: 0;
+  }
+}
 @media (max-width: 350px) {
-  .art {
+  .hero .art {
     display: none;
   }
   .intro p {

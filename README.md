@@ -4,9 +4,9 @@
 
 Vue 3 的 Cron 表达式编辑器。可以按字段设置执行规则，也可以粘贴已有表达式继续编辑，实时预览接下来的 5 次执行时间。支持中文和英文界面，内置 TypeScript 类型，无需安装 UI 组件库。
 
-[在线生成器](https://small-stone.github.io/vCrontab/dist/) · [示例库](https://small-stone.github.io/vCrontab/dist/#/examples) · [接入指南](docs/guide.md) · [组件与函数 API](docs/api.md) · [Cron 语法](docs/syntax.md) · [从 0.x 迁移](docs/migration.md)
+[在线生成器](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN) · [示例库](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN#/examples) · [接入指南](docs/guide.md) · [组件与函数 API](docs/api.md) · [Cron 语法](docs/syntax.md) · [从 0.x 迁移](docs/migration.md)
 
-[![vCrontab 生成器界面，配置每 15 分钟执行一次，并预览接下来的 5 次执行时间](assets/vcrontab.png)](https://small-stone.github.io/vCrontab/dist/)
+[![vCrontab 生成器界面，配置每 15 分钟执行一次，并预览接下来的 5 次执行时间](assets/vcrontab.png)](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN)
 
 ## 在 Vue 中使用
 
