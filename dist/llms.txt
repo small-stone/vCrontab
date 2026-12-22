@@ -1,0 +1,58 @@
+# vCrontab
+
+> vCrontab is a Vue 3 component for building, editing and validating Quartz-style cron expressions. It previews up to five upcoming runs in local time. The npm package is `vcrontab` (MIT).
+
+适用于 Vue 3 后台表单、定时任务配置和已有 Cron 表达式回显。支持中英文界面和 TypeScript，无需 UI 组件库。组件只负责编辑与预览，实际执行由调度器负责。
+
+### When it fits
+
+- Use it in a Vue 3.3+ (3.x) form or dialog where people need to edit a recurring schedule visually or paste an existing expression. The package includes TypeScript declarations, ES modules and CommonJS.
+- The input has six or seven fields in the order `second minute hour day-of-month month day-of-week [year]`. Supported years run from 1970 to 2199. Convert five-field Unix cron before use. Check the target scheduler's syntax and time zone.
+- Sunday is `1` and Saturday is `7`. Use `?` for the unused day field. `0 30 9 ? * MON-FRI` runs Monday through Friday at 09:30. `0 0 18 LW * ?` selects 18:00 on the last weekday of each month. Public holidays are ignored.
+- Job execution and storage belong to the host application. Previews use the browser or server's local time zone. The language option only changes interface text and messages.
+
+### Integrate with Vue
+
+Install with `npm install vcrontab@1` and import the stylesheet once. The default locale is `zh-CN`.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import VCrontab from 'vcrontab'
+import 'vcrontab/style.css'
+
+const cron = ref('0 30 9 ? * MON-FRI')
+</script>
+
+<template>
+  <VCrontab v-model="cron" locale="en" :show-actions="false" />
+</template>
+```
+
+Use `v-model` for live updates. To save only on confirmation in a dialog, pass `:expression="saved"`, save the string emitted by `@fill` and close on `@hide`.
+
+For calculations without mounting the editor, import `parseCron`, `formatCron` and `nextRuns` from `vcrontab`. Parsing validates and normalizes fields. Formatting joins them without validation.
+
+`nextRuns(expression, from, count, locale)` returns `Date` objects strictly after `from`. Only `expression` is required. The other arguments default to the current time, `5` and `'zh-CN'`. An invalid expression throws an error. A valid schedule with no future matches returns `[]`.
+
+## English documentation
+
+- [Vue setup, forms, dialogs and localization](https://small-stone.github.io/vCrontab/docs/en/guide.md)
+- [Props, events, types and functions](https://small-stone.github.io/vCrontab/docs/en/api.md)
+- [Supported cron syntax, special dates and Unix conversion](https://small-stone.github.io/vCrontab/docs/en/syntax.md)
+- [Migrating from 0.x to 1.x](https://small-stone.github.io/vCrontab/docs/en/migration.md)
+
+## 简体中文文档
+
+- [快速开始、表单、弹窗和语言切换](https://small-stone.github.io/vCrontab/docs/guide.md)
+- [组件属性、事件、类型和函数 API](https://small-stone.github.io/vCrontab/docs/api.md)
+- [Cron 语法、特殊日期和五字段转换](https://small-stone.github.io/vCrontab/docs/syntax.md)
+- [从 0.x 迁移到 1.x](https://small-stone.github.io/vCrontab/docs/migration.md)
+
+## Project
+
+- [npm package and releases](https://www.npmjs.com/package/vcrontab)
+- [Latest published package metadata](https://registry.npmjs.org/vcrontab/latest)
+- [Source, license and issue tracker](https://github.com/small-stone/vCrontab)
+- [Try the editor in English](https://small-stone.github.io/vCrontab/dist/?lang=en)
+- [中文在线生成器](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN)

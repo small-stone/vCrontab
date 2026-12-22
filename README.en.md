@@ -91,6 +91,10 @@ Set a rule for either the day of the month or the day of the week and put `?` in
 | Second Friday of each month at 17:30 | `0 30 17 ? * 6#2` |
 | Last weekday of each month at 18:00 | `0 0 18 LW * ?` |
 
+## AI resources
+
+The [project overview](llms.txt) covers use cases, limitations and a minimal Vue example. The [repository guide](AGENTS.md) explains the source layout, builds and tests.
+
 ## Local development
 
 We recommend Node.js 22.12 or later and npm. Run these commands at the repository root, then open the local URL shown in the terminal to use the editor and browse the documentation.

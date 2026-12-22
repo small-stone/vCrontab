@@ -63,6 +63,8 @@ button {
   border-bottom: 1px solid var(--line);
 }
 .mast .wrap,
+.identity,
+.npm-badges,
 .utilities,
 .mast nav,
 .brand {
@@ -78,14 +80,31 @@ button {
   font-weight: 750;
   letter-spacing: -0.9px;
 }
-.version {
-  font: 12px var(--mono);
+.identity {
+  gap: 18px;
+}
+.npm-badges {
+  gap: 8px;
+}
+.npm-badges a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 4px;
+}
+.npm-badges img {
+  object-fit: contain;
+}
+.npm-badges span {
+  font-size: 12px;
   color: var(--muted);
-  padding: 3px 7px;
+  padding: 3px 6px;
   background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  margin-left: 12px;
+  border-radius: 4px;
+}
+.npm-badges a:hover {
+  outline: 2px solid var(--line);
+  outline-offset: 1px;
 }
 .mast nav {
   margin-left: auto;
@@ -227,6 +246,11 @@ footer.wrap {
   flex-wrap: wrap;
   padding: 27px 1px 32px;
 }
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
 footer a {
   display: inline-flex;
   align-items: center;
@@ -268,13 +292,17 @@ footer svg {
     gap: 24px;
   }
 }
-@media (max-width: 740px) {
-  .version {
-    display: none;
+@media (min-width: 681px) and (max-width: 960px) {
+  .identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
   .mast .wrap {
-    height: 60px;
+    height: 88px;
   }
+}
+@media (max-width: 740px) {
   .mast nav {
     font-size: 14px;
     gap: 15px;
@@ -311,7 +339,7 @@ footer svg {
     right: -4%;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 680px) {
   .mast .wrap {
     flex-wrap: wrap;
     height: auto;
@@ -329,10 +357,21 @@ footer svg {
     border: 0;
     gap: 15px;
   }
-  .version {
-    display: inline;
-    font-size: 10px;
+  .identity {
+    display: contents;
   }
+  .npm-badges {
+    margin-left: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .npm-badges {
+    order: 2;
+    width: 100%;
+    margin: 5px 0 0;
+  }
+}
+@media (max-width: 560px) {
   .intro {
     padding: 24px 0 18px;
   }
@@ -365,9 +404,6 @@ footer svg {
   }
 }
 @media (max-width: 380px) {
-  .version {
-    display: none;
-  }
   .utilities {
     gap: 12px;
     padding-left: 0;

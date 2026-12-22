@@ -51,10 +51,35 @@ try {
     await button(name === '复制代码' ? '已复制' : /Copied/i).waitFor()
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /npm install vcrontab@1/)
   }
+  // Keep the site tests independent of the external badge service.
+  await page.route('https://img.shields.io/npm/**', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20"/>',
+    }),
+  )
+  const badges = page.locator('.npm-badges')
   await page.goto(url)
+  assert.deepEqual(
+    await badges
+      .locator('a img')
+      .evaluateAll((images) => images.map((img) => [img.src, img.alt, img.closest('a').href])),
+    [
+      ['https://img.shields.io/npm/v/vcrontab', 'npm 版本', 'https://www.npmjs.com/package/vcrontab'],
+      [
+        'https://img.shields.io/npm/dm/vcrontab',
+        'npm 月下载量',
+        'https://api.npmjs.org/downloads/point/last-month/vcrontab',
+      ],
+    ],
+  )
+  const indexLink = await page.locator('link[rel="describedby"]').getAttribute('href')
+  const index = await page.request.get(new URL(indexLink, url).href)
+  assert.equal(await index.text(), await readFile(new URL('../llms.txt', import.meta.url), 'utf8'))
   await page.waitForSelector('ol li')
   await checkWidth('desktop', 1440)
   await checkWidth('tablet', 1024)
+  await checkWidth('compact navigation', 768)
   await checkWidth('mobile', 390, 820)
   await checkWidth('small', 320, 780)
   assert.ok(await page.locator('.art').isHidden())
@@ -90,6 +115,8 @@ try {
   assert.deepEqual(await page.locator('.collection code').allTextContents(), monthly)
   assert.doesNotMatch(await page.locator('.examples').innerText(), /\p{Script=Han}/u)
   await checkWidth('English examples', 320)
+  await badges.getByRole('link', { name: 'npm version' }).waitFor()
+  await badges.getByRole('link', { name: 'Monthly npm downloads' }).waitFor()
   await switchTo('zh-CN')
   await button(/^每月第二个周五/).click()
   assert.equal(await page.locator('.code code').textContent(), '0 30 17 ? * 6#2')
@@ -117,6 +144,13 @@ try {
   await page.goto(url + '?lang=zh-CN#/examples')
   await page.locator('html[lang="zh-CN"] .collection').waitFor()
   await button('每月').waitFor()
+  await page.route('https://img.shields.io/npm/**', (route) =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '' }),
+  )
+  await page.goto(url + '?lang=en')
+  await badges.getByRole('link', { name: /^npm v\d/ }).waitFor()
+  await badges.getByText('Monthly npm downloads').waitFor()
+  await checkWidth('badge fallbacks', 320)
   assert.deepEqual(errors, [])
   console.log('Site navigation, languages, copy, field edits, dates, themes, responsive checks passed')
 } finally {

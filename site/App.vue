@@ -11,6 +11,8 @@ import { useSiteLocale } from './i18n'
 const DocsPage = defineAsyncComponent(() => import('./DocsPage.vue'))
 const repo = 'https://github.com/small-stone/vCrontab'
 const { locale, t, target, switchLanguage } = useSiteLocale()
+const versionFailed = shallowRef(false)
+const downloadsFailed = shallowRef(false)
 const nav = computed(() => [
   { path: '', label: t.value.builder },
   { path: 'examples', label: t.value.examples },
@@ -60,8 +62,43 @@ function load(value: string) {
 <template>
   <header class="mast">
     <div class="wrap">
-      <a class="brand" href="#/"><img src="/logo.svg" alt="" width="36" height="36" />vCrontab</a>
-      <span class="version">v{{ version }}</span>
+      <div class="identity">
+        <a class="brand" href="#/"><img src="/logo.svg" alt="" width="36" height="36" />vCrontab</a>
+        <div class="npm-badges">
+          <a
+            href="https://www.npmjs.com/package/vcrontab"
+            target="_blank"
+            rel="noopener"
+            :title="t.npmVersion"
+          >
+            <span v-if="versionFailed">npm v{{ version }}</span>
+            <img
+              v-else
+              src="https://img.shields.io/npm/v/vcrontab"
+              :alt="t.npmVersion"
+              width="80"
+              height="20"
+              @error="versionFailed = true"
+            />
+          </a>
+          <a
+            href="https://api.npmjs.org/downloads/point/last-month/vcrontab"
+            target="_blank"
+            rel="noopener"
+            :title="t.npmDownloads"
+          >
+            <span v-if="downloadsFailed">{{ t.npmDownloads }}</span>
+            <img
+              v-else
+              src="https://img.shields.io/npm/dm/vcrontab"
+              :alt="t.npmDownloads"
+              width="144"
+              height="20"
+              @error="downloadsFailed = true"
+            />
+          </a>
+        </div>
+      </div>
       <nav :aria-label="t.navigation">
         <a
           v-for="item of nav"
@@ -123,6 +160,9 @@ function load(value: string) {
   </main>
   <footer class="wrap">
     <span>vCrontab <span class="dot">·</span> MIT License</span>
-    <a href="#/docs/guide"><Icon name="book" />{{ t.guide }}</a>
+    <div class="footer-links">
+      <a href="./llms.txt" lang="en">llms.txt</a>
+      <a href="#/docs/guide"><Icon name="book" />{{ t.guide }}</a>
+    </div>
   </footer>
 </template>
