@@ -1,0 +1,18 @@
+export const examples = [
+  { name: '每 15 分钟', value: '0 */15 * * * ?', group: '间隔' },
+  { name: '每小时整点', value: '0 0 * * * ?', group: '间隔' },
+  { name: '每天 09:00', value: '0 0 9 * * ?', group: '每天' },
+  { name: '周一至周五 09:00', value: '0 0 9 ? * 2-6', group: '每周' },
+  { name: '每月 1 日零点', value: '0 0 0 1 * ?', group: '每月' },
+  { name: '每 10 秒', value: '*/10 * * * * ?', group: '间隔' },
+  { name: '每天 08:00 和 18:00', value: '0 0 8,18 * * ?', group: '每天' },
+  { name: '每天 09 至 17 点的每个整点', value: '0 0 9-17 * * ?', group: '每天' },
+  { name: '周六、周日 10:30', value: '0 30 10 ? * 1,7', group: '每周' },
+  { name: '每周一 08:30', value: '0 30 8 ? * 2', group: '每周' },
+  { name: '每月最后一天 23:00', value: '0 0 23 L * ?', group: '每月' },
+  { name: '每月最后一个工作日 18:00', value: '0 0 18 LW * ?', group: '每月' },
+  { name: '每月第二个周五 17:30', value: '0 30 17 ? * 6#2', group: '每月' },
+  { name: '每月最后一个周一 09:00', value: '0 0 9 ? * 2L', group: '每月' },
+  { name: '每年 1 月 1 日零点', value: '0 0 0 1 1 ?', group: '每年' },
+  { name: '每年 12 月 31 日 23:59', value: '0 59 23 31 12 ?', group: '每年' },
+]
