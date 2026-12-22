@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Vue 3 Cron 组件与 TypeScript 函数 API | vCrontab</title>
+    <meta data-page name="description" content="查阅 vCrontab 的组件属性、事件和字段类型。使用 parseCron 校验表达式，formatCron 拼接字段，nextRuns 计算后续执行时间。">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/api/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/api.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="zh_CN">
+    <meta data-page property="og:locale:alternate" content="en_US">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Vue 3 Cron 组件与 TypeScript 函数 API | vCrontab">
+    <meta data-page property="og:description" content="查阅 vCrontab 的组件属性、事件和字段类型。使用 parseCron 校验表达式，formatCron 拼接字段，nextRuns 计算后续执行时间。">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page property="og:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page name="twitter:title" content="Vue 3 Cron 组件与 TypeScript 函数 API | vCrontab">
+    <meta data-page name="twitter:description" content="查阅 vCrontab 的组件属性、事件和字段类型。使用 parseCron 校验表达式，formatCron 拼接字段，nextRuns 计算后续执行时间。">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Vue 3 Cron 组件与 TypeScript 函数 API","description":"查阅 vCrontab 的组件属性、事件和字段类型。使用 parseCron 校验表达式，formatCron 拼接字段，nextRuns 计算后续执行时间。","url":"https://small-stone.github.io/vCrontab/dist/docs/api/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab.png","inLanguage":"zh-CN","isAccessibleForFree":true,"headline":"Vue 3 Cron 组件与 TypeScript 函数 API","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./docs/api/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm 版本"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm 版本" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="npm 月下载量"><img src="https://img.shields.io/npm/dm/vcrontab" alt="npm 月下载量" width="144" height="20"></a></div></div><nav aria-label="主导航"><!--[--><a href="./">生成器</a><a href="./examples/">示例库</a><a href="./docs/guide/" aria-current="page">使用文档</a><!--]--></nav><div class="utilities"><a href="./en/docs/api/" class="locale-switch" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>EN</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="切换深色模式"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="文档目录" data-v-b7f2240f><!--[--><a href="./docs/guide/" data-v-b7f2240f>快速开始</a><a href="./docs/api/" aria-current="page" data-v-b7f2240f>组件 API</a><a href="./docs/syntax/" data-v-b7f2240f>Cron 语法</a><a href="./docs/migration/" data-v-b7f2240f>迁移指南</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>组件与函数 API</h1>
+<p>默认导出和具名导出 <code>VCrontab</code> 指向同一个组件。使用组件时需单独加载样式。只调用解析、格式化或预览函数时可以省略样式。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { VCrontab, parseCron, formatCron, nextRuns } from &#39;vcrontab&#39;
+import type { Field, CronFields } from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>组件属性</h2>
+<p>所有属性均可选。未传入表达式时，初始值为 <code>* * * * * ?</code>，表示每秒一次。重置也会回到这个值。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>属性</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modelValue</code></td>
+<td><code>string</code></td>
+<td>配合 <code>v-model</code> 实时同步表达式，优先于 <code>expression</code></td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td><code>string</code></td>
+<td>在未传入 <code>modelValue</code> 时提供表达式，适合确认后保存</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>'zh-CN'</code> 或 <code>'en'</code></td>
+<td>默认 <code>'zh-CN'</code>。控制界面和校验提示的语言</td>
+</tr>
+<tr>
+<td><code>hideComponent</code></td>
+<td>字段名数组</td>
+<td>默认 <code>[]</code>。隐藏指定的编辑项和对应的字段展示，保留完整表达式</td>
+</tr>
+<tr>
+<td><code>showPreview</code></td>
+<td><code>boolean</code></td>
+<td>默认 <code>true</code>。显示接下来最多 5 次执行时间</td>
+</tr>
+<tr>
+<td><code>showActions</code></td>
+<td><code>boolean</code></td>
+<td>默认 <code>true</code>。显示操作按钮</td>
+</tr>
+</tbody>
+</table></div><p>在模板中可使用短横线形式，例如 <code>:show-preview=&quot;false&quot;</code>。不要省略前面的 <code>:</code>，否则传入的会是字符串。</p>
+<h2>组件事件</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>事件</th>
+<th>参数</th>
+<th>触发时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update:modelValue</code></td>
+<td><code>string</code></td>
+<td>有效编辑产生新表达式时，由 <code>v-model</code> 接收</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td><code>string</code></td>
+<td>点击确定，返回完整表达式</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>无</td>
+<td>点击取消，或确定并触发 <code>fill</code> 后，由父组件处理关闭</td>
+</tr>
+</tbody>
+</table></div><p>使用 <code>v-model</code> 时，编辑结果已经同步到父组件。如果要在取消时丢弃修改，参见 <a href="./docs/guide/">弹窗示例</a>。</p>
+<h2>字段类型</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>type Field = &#39;second&#39; | &#39;min&#39; | &#39;hour&#39; | &#39;day&#39; | &#39;month&#39; | &#39;week&#39; | &#39;year&#39;
+type CronFields = Record&lt;Field, string&gt;
+type CronLocale = &#39;zh-CN&#39; | &#39;en&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>每个字段都用字符串表示。六字段表达式的 <code>year</code> 为 <code>''</code>，七字段表达式中的 <code>*</code> 表示每年。<code>hideComponent</code> 使用相同的字段名，月份字段为 <code>month</code>。</p>
+<h2>parseCron</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function parseCron(expression: string, locale?: CronLocale): CronFields</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>解析 6 或 7 个字段，校验数字范围、操作符和日周组合。允许字段间有多余空白，月份和星期的英文缩写会转为数字。格式错误会抛出 <code>Error</code>。第二个参数控制错误信息的语言，默认为 <code>'zh-CN'</code>。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { parseCron } from &#39;vcrontab&#39;
+
+const fields = parseCron(&#39;0 30 8 ? JAN,MAR MON-FRI&#39;)
+// fields.month === &#39;1,3&#39;
+// fields.week === &#39;2-6&#39;
+// fields.year === &#39;&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>formatCron</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function formatCron(fields: CronFields): string</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>按固定顺序拼接字段，省略空的年份。该函数只负责拼接，处理外部输入时请用 <code>parseCron</code> 验证结果。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { formatCron, parseCron } from &#39;vcrontab&#39;
+
+const fields = parseCron(&#39;0 30 8 ? * MON-FRI&#39;)
+const updated = formatCron({ ...fields, hour: &#39;9&#39;, year: &#39;2030&#39; })
+// 0 30 9 ? * 2-6 2030</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>nextRuns</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function nextRuns(
+  expression: string,
+  from?: Date,
+  count?: number,
+  locale?: CronLocale
+): Date[]</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>按运行环境的本地时区计算，返回按时间先后排列的 <code>Date</code> 数组。<code>from</code> 默认为当前时间，结果严格晚于它。<code>count</code> 默认为 <code>5</code>，可传入 <code>0</code> 到 <code>1000</code> 的整数。<code>locale</code> 只控制错误信息的语言，默认为 <code>'zh-CN'</code>。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { nextRuns } from &#39;vcrontab&#39;
+
+const from = new Date(2030, 0, 1, 9, 0, 0)
+const runs = nextRuns(&#39;0 */15 * * * ?&#39;, from, 3)
+console.log(runs.map(date =&gt; date.getMinutes())) // [15, 30, 45]</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>表达式或参数无效会抛出错误。合法规则也可能返回少于请求数量的结果。例如，指定年份已过去或日期永远不会出现时，结果是空数组。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { nextRuns } from &#39;vcrontab&#39;
+
+function preview(expression: string) {
+  try {
+    const [first] = nextRuns(expression, new Date(), 1)
+    return first ? first.toLocaleString() : &#39;没有后续执行时间&#39;
+  } catch (error) {
+    return error instanceof Error ? error.message : &#39;请检查表达式&#39;
+  }
+}</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>浏览器与服务器的时区不同，预览时间也可能不同。上线前请核对目标调度器的时区和 <a href="./docs/syntax/">表达式规则</a>。</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="相邻文档" data-v-b7f2240f><a href="./docs/guide/" data-v-b7f2240f><span data-v-b7f2240f>上一篇</span>快速开始</a><a class="next" href="./docs/syntax/" data-v-b7f2240f><span data-v-b7f2240f>下一篇</span>Cron 语法</a></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">站点地图</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 接入指南</a></div></footer><!--]--></div>
+  </body>
+</html>

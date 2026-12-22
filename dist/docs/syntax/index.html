@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Quartz Cron 表达式语法与字段范围 | vCrontab</title>
+    <meta data-page name="description" content="了解 6 个必填字段、可选年份、星期编号和步长。用 L、W、# 表示月末、最近工作日和每月第二个周五等规则，学习转换五字段 Unix Cron。">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/syntax/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/syntax.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="zh_CN">
+    <meta data-page property="og:locale:alternate" content="en_US">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Quartz Cron 表达式语法与字段范围 | vCrontab">
+    <meta data-page property="og:description" content="了解 6 个必填字段、可选年份、星期编号和步长。用 L、W、# 表示月末、最近工作日和每月第二个周五等规则，学习转换五字段 Unix Cron。">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page property="og:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page name="twitter:title" content="Quartz Cron 表达式语法与字段范围 | vCrontab">
+    <meta data-page name="twitter:description" content="了解 6 个必填字段、可选年份、星期编号和步长。用 L、W、# 表示月末、最近工作日和每月第二个周五等规则，学习转换五字段 Unix Cron。">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Quartz Cron 表达式语法与字段范围","description":"了解 6 个必填字段、可选年份、星期编号和步长。用 L、W、# 表示月末、最近工作日和每月第二个周五等规则，学习转换五字段 Unix Cron。","url":"https://small-stone.github.io/vCrontab/dist/docs/syntax/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab.png","inLanguage":"zh-CN","isAccessibleForFree":true,"headline":"Quartz Cron 表达式语法与字段范围","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./docs/syntax/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm 版本"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm 版本" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="npm 月下载量"><img src="https://img.shields.io/npm/dm/vcrontab" alt="npm 月下载量" width="144" height="20"></a></div></div><nav aria-label="主导航"><!--[--><a href="./">生成器</a><a href="./examples/">示例库</a><a href="./docs/guide/" aria-current="page">使用文档</a><!--]--></nav><div class="utilities"><a href="./en/docs/syntax/" class="locale-switch" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>EN</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="切换深色模式"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="文档目录" data-v-b7f2240f><!--[--><a href="./docs/guide/" data-v-b7f2240f>快速开始</a><a href="./docs/api/" data-v-b7f2240f>组件 API</a><a href="./docs/syntax/" aria-current="page" data-v-b7f2240f>Cron 语法</a><a href="./docs/migration/" data-v-b7f2240f>迁移指南</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>Cron 语法</h1>
+<p>vCrontab 支持 Quartz 风格的常用语法。每条表达式有 6 个必填字段和 1 个可选的年份，字段之间用空白分隔。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Cron <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>秒  分  时  日  月  周  [年]
+0   30  9   ?   *   2-6</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>这条规则表示周一到周五上午 09:30:00 执行。星期已经指定，所以日写作 <code>?</code>。</p>
+<h2>字段与范围</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>取值</th>
+<th>步长上限</th>
+<th>特殊写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>秒</td>
+<td>0–59</td>
+<td>59</td>
+<td>—</td>
+</tr>
+<tr>
+<td>分</td>
+<td>0–59</td>
+<td>59</td>
+<td>—</td>
+</tr>
+<tr>
+<td>时</td>
+<td>0–23</td>
+<td>23</td>
+<td>—</td>
+</tr>
+<tr>
+<td>日</td>
+<td>1–31</td>
+<td>31</td>
+<td><code>?</code>、<code>L</code>、<code>LW</code>、<code>nW</code></td>
+</tr>
+<tr>
+<td>月</td>
+<td>1–12</td>
+<td>12</td>
+<td><code>JAN</code> 至 <code>DEC</code></td>
+</tr>
+<tr>
+<td>周</td>
+<td>1–7</td>
+<td>7</td>
+<td><code>SUN</code> 至 <code>SAT</code>、<code>?</code>、<code>L</code>、<code>dL</code>、<code>d#n</code></td>
+</tr>
+<tr>
+<td>年</td>
+<td>1970–2199</td>
+<td>230</td>
+<td>可省略</td>
+</tr>
+</tbody>
+</table></div><p>月份和星期的三字母英文缩写不区分大小写。周日为 <code>1</code>，周一为 <code>2</code>，依次到周六为 <code>7</code>。<code>MON-FRI</code> 和 <code>2-6</code> 表示同一范围。</p>
+<h2>通配、列表、范围与步长</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>写法</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>任意值</td>
+<td>小时写 <code>*</code> 表示每小时</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>枚举多个值</td>
+<td>小时写 <code>8,12,18</code> 表示 8 点、12 点和 18 点</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>从小到大，包含两端</td>
+<td>小时写 <code>9-17</code> 包括 9 点和 17 点</td>
+</tr>
+<tr>
+<td><code>*/n</code></td>
+<td>从字段最小值开始，每隔 n 个单位</td>
+<td>分钟写 <code>*/15</code> 命中 0、15、30、45 分</td>
+</tr>
+<tr>
+<td><code>a/n</code></td>
+<td>从 a 开始，步长为 n</td>
+<td>分钟写 <code>5/20</code> 命中 5、25、45 分</td>
+</tr>
+<tr>
+<td><code>a-b/n</code></td>
+<td>在指定范围内按步长取值</td>
+<td>小时写 <code>9-17/2</code> 命中 9、11、13、15、17 点</td>
+</tr>
+</tbody>
+</table></div><p>步长必须为正整数。跨到下一个周期会重新计数。例如在分钟字段写 <code>*/40</code>，触发点为 09:00、09:40、10:00、10:40，间隔会在 40 分钟和 20 分钟之间交替。</p>
+<h2>日和周如何搭配</h2>
+<p><code>?</code> 表示不指定，只能放在日或周字段。建议始终让其中一项写 <code>?</code>，另一项填规则。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>需求</th>
+<th>日</th>
+<th>周</th>
+<th>完整表达式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每天 08:00</td>
+<td><code>*</code></td>
+<td><code>?</code></td>
+<td><code>0 0 8 * * ?</code></td>
+</tr>
+<tr>
+<td>每月 1 日和 15 日 08:00</td>
+<td><code>1,15</code></td>
+<td><code>?</code></td>
+<td><code>0 0 8 1,15 * ?</code></td>
+</tr>
+<tr>
+<td>每周一和周四 08:00</td>
+<td><code>?</code></td>
+<td><code>2,5</code></td>
+<td><code>0 0 8 ? * 2,5</code></td>
+</tr>
+</tbody>
+</table></div><p>为兼容已有数据，解析时日和周都写 <code>*</code> 会保留日的 <code>*</code>，把周转成 <code>?</code>。一项是具体规则、另一项是 <code>*</code> 时，<code>*</code> 会转成 <code>?</code>。两项都写 <code>?</code> 或都写具体规则会报错。</p>
+<h2>月末、工作日与第几个星期</h2>
+<p>下表的特殊规则要单独占用对应字段，不能放进逗号列表。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>需求</th>
+<th>表达式</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每月最后一天 23:00</td>
+<td><code>0 0 23 L * ?</code></td>
+<td>日写 <code>L</code></td>
+</tr>
+<tr>
+<td>每月最后一个工作日 18:00</td>
+<td><code>0 0 18 LW * ?</code></td>
+<td>日写 <code>LW</code></td>
+</tr>
+<tr>
+<td>每月离 15 日最近的工作日 09:00</td>
+<td><code>0 0 9 15W * ?</code></td>
+<td>日写 <code>15W</code></td>
+</tr>
+<tr>
+<td>每月最后一个周五 18:00</td>
+<td><code>0 0 18 ? * 6L</code></td>
+<td>周写 <code>6L</code></td>
+</tr>
+<tr>
+<td>每月第二个周一 10:00</td>
+<td><code>0 0 10 ? * 2#2</code></td>
+<td>周写 <code>2#2</code></td>
+</tr>
+</tbody>
+</table></div><p>工作日按周一到周五计算，不含法定节假日或调休规则。<code>nW</code> 只在当月寻找工作日。若 1 日是周六，<code>1W</code> 会选本月 3 日周一。月份里没有第 n 天时会跳过该月。</p>
+<p>周字段单独的 <code>L</code> 等同于 <code>7</code>，即每周六。<code>d#n</code> 的 d 表示星期，n 表示当月第几次出现，范围为 1–5。某月没有第五个周一时，<code>2#5</code> 会跳过该月。</p>
+<h2>年份和实际日期</h2>
+<p>省略年时使用六字段形式。需要限制年份时，在最后加上第七个字段。例如 <code>0 0 9 1 1 ? 2030/2</code> 从 2030 年开始，每两年在 1 月 1 日 09:00 执行。</p>
+<p>日期按实际日历计算。<code>0 0 9 29 2 ?</code> 只在闰年的 2 月 29 日触发。<code>0 0 9 31 2 ?</code> 的单个字段都在合法范围内，但 2 月没有 31 日，所以预览为空。</p>
+<h2>从五字段表达式转换</h2>
+<p>Unix 常用的五字段表达式不能直接输入。例如 <code>30 9 * * 1-5</code> 表示周一至周五 09:30，在这里应写成 <code>0 30 9 ? * MON-FRI</code>。转换时要补上秒，核对星期编号，并处理日与周的关系。如果原调度器允许同时指定日和周，请先确认它如何组合两项条件。</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="相邻文档" data-v-b7f2240f><a href="./docs/api/" data-v-b7f2240f><span data-v-b7f2240f>上一篇</span>组件 API</a><a class="next" href="./docs/migration/" data-v-b7f2240f><span data-v-b7f2240f>下一篇</span>迁移指南</a></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">站点地图</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 接入指南</a></div></footer><!--]--></div>
+  </body>
+</html>

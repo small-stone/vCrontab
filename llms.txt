@@ -37,6 +37,7 @@ For calculations without mounting the editor, import `parseCron`, `formatCron` a
 
 ## English documentation
 
+- [Example schedules and their expressions](https://small-stone.github.io/vCrontab/dist/en/examples/schedules.md)
 - [Vue setup, forms, dialogs and localization](https://small-stone.github.io/vCrontab/docs/en/guide.md)
 - [Props, events, types and functions](https://small-stone.github.io/vCrontab/docs/en/api.md)
 - [Supported cron syntax, special dates and Unix conversion](https://small-stone.github.io/vCrontab/docs/en/syntax.md)
@@ -44,6 +45,7 @@ For calculations without mounting the editor, import `parseCron`, `formatCron` a
 
 ## 简体中文文档
 
+- [常用定时规则与对应表达式](https://small-stone.github.io/vCrontab/dist/examples/schedules.md)
 - [快速开始、表单、弹窗和语言切换](https://small-stone.github.io/vCrontab/docs/guide.md)
 - [组件属性、事件、类型和函数 API](https://small-stone.github.io/vCrontab/docs/api.md)
 - [Cron 语法、特殊日期和五字段转换](https://small-stone.github.io/vCrontab/docs/syntax.md)
@@ -54,5 +56,8 @@ For calculations without mounting the editor, import `parseCron`, `formatCron` a
 - [npm package and releases](https://www.npmjs.com/package/vcrontab)
 - [Latest published package metadata](https://registry.npmjs.org/vcrontab/latest)
 - [Source, license and issue tracker](https://github.com/small-stone/vCrontab)
-- [Try the editor in English](https://small-stone.github.io/vCrontab/dist/?lang=en)
-- [中文在线生成器](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN)
+- [Try the editor in English](https://small-stone.github.io/vCrontab/dist/en/)
+- [中文在线生成器](https://small-stone.github.io/vCrontab/dist/)
+- [Quartz example schedules](https://small-stone.github.io/vCrontab/dist/en/examples/)
+- [常用 Cron 表达式示例](https://small-stone.github.io/vCrontab/dist/examples/)
+- [All public pages in both languages](https://small-stone.github.io/vCrontab/dist/sitemap.xml)

@@ -6,9 +6,9 @@
 
 Vue 3 的 Cron 表达式编辑器。可以按字段设置执行规则，也可以粘贴已有表达式继续编辑，实时预览接下来的 5 次执行时间。支持中文和英文界面，内置 TypeScript 类型，无需安装 UI 组件库。
 
-[在线生成器](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN) · [示例库](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN#/examples) · [接入指南](docs/guide.md) · [组件与函数 API](docs/api.md) · [Cron 语法](docs/syntax.md) · [从 0.x 迁移](docs/migration.md)
+[在线生成器](https://small-stone.github.io/vCrontab/dist/) · [示例库](https://small-stone.github.io/vCrontab/dist/examples/) · [接入指南](docs/guide.md) · [组件与函数 API](docs/api.md) · [Cron 语法](docs/syntax.md) · [从 0.x 迁移](docs/migration.md)
 
-[![vCrontab 生成器界面，配置每 15 分钟执行一次，并预览接下来的 5 次执行时间](assets/vcrontab.png)](https://small-stone.github.io/vCrontab/dist/?lang=zh-CN)
+[![vCrontab 生成器界面，配置每 15 分钟执行一次，并预览接下来的 5 次执行时间](assets/vcrontab.png)](https://small-stone.github.io/vCrontab/dist/)
 
 ## 在 Vue 中使用
 
@@ -99,14 +99,15 @@ npm run dev
 | 命令 | 用途 |
 | --- | --- |
 | `npm test` | 运行自动化测试 |
-| `npm run test:site` | 构建展示站并在本机 Chrome 中验证交互和布局 |
+| `npm run test:site` | 构建展示站，检查静态页面和站点地图，并在本机 Chrome 中验证交互和布局 |
+| `npm run test:seo` | 检查已构建的 12 个中英文页面、元数据和站内链接 |
 | `npm run typecheck` | 检查 TypeScript 与 Vue 模板类型 |
 | `npm run lib` | 构建组件库到 `lib/` |
 | `npm run build:site` | 构建展示站与文档到 `dist/` |
 | `npm run build` | 构建组件库和网站 |
 | `npm run preview` | 在本地预览构建后的网站 |
 
-仓库使用 GitHub Pages 从默认分支提供静态站点。修改组件、示例或文档后，请运行 `npm run build:site`，连同更新后的 `dist/` 一起提交，保留原有的演示地址。
+仓库使用 GitHub Pages 从默认分支提供静态站点。修改组件、示例或文档后，请运行 `npm run build:site`，连同更新后的 `dist/` 一起提交，保持线上页面与源码同步。构建会预渲染中英文页面，并生成 [站点地图](https://small-stone.github.io/vCrontab/dist/sitemap.xml)。
 
 ## 许可证
 

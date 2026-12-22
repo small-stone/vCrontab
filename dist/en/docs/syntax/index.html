@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Quartz Cron Syntax and Field Ranges | vCrontab</title>
+    <meta data-page name="description" content="Learn weekday numbering, steps, the optional year and special rules for month-end and weekdays. See how to convert a five-field Unix cron expression.">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/en/docs/syntax/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/syntax/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/syntax/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/en/syntax.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/en/docs/syntax/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="en_US">
+    <meta data-page property="og:locale:alternate" content="zh_CN">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Quartz Cron Syntax and Field Ranges | vCrontab">
+    <meta data-page property="og:description" content="Learn weekday numbering, steps, the optional year and special rules for month-end and weekdays. See how to convert a five-field Unix cron expression.">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page property="og:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page name="twitter:title" content="Quartz Cron Syntax and Field Ranges | vCrontab">
+    <meta data-page name="twitter:description" content="Learn weekday numbering, steps, the optional year and special rules for month-end and weekdays. See how to convert a five-field Unix cron expression.">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Quartz Cron Syntax and Field Ranges","description":"Learn weekday numbering, steps, the optional year and special rules for month-end and weekdays. See how to convert a five-field Unix cron expression.","url":"https://small-stone.github.io/vCrontab/dist/en/docs/syntax/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab-en.png","inLanguage":"en","isAccessibleForFree":true,"headline":"Quartz Cron Syntax and Field Ranges","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./en/docs/syntax/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./en/"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm version"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm version" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="Monthly npm downloads"><img src="https://img.shields.io/npm/dm/vcrontab" alt="Monthly npm downloads" width="144" height="20"></a></div></div><nav aria-label="Main navigation"><!--[--><a href="./en/">Builder</a><a href="./en/examples/">Examples</a><a href="./en/docs/guide/" aria-current="page">Docs</a><!--]--></nav><div class="utilities"><a href="./docs/syntax/" class="locale-switch" hreflang="zh-CN" lang="zh-CN" aria-label="切换到简体中文" title="切换到简体中文"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>中文</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="Documentation" data-v-b7f2240f><!--[--><a href="./en/docs/guide/" data-v-b7f2240f>Get started</a><a href="./en/docs/api/" data-v-b7f2240f>API</a><a href="./en/docs/syntax/" aria-current="page" data-v-b7f2240f>Cron syntax</a><a href="./en/docs/migration/" data-v-b7f2240f>Migration</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>Cron syntax</h1>
+<p>vCrontab supports common Quartz-style cron expressions. Separate the six required fields and the optional year with whitespace.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Cron <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>Second  Minute  Hour  Day of month  Month  Day of week  [Year]
+0       30      9     ?             *      2-6</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>This schedule runs at 09:30:00 every Monday through Friday. The day of week sets the schedule, so the day of month is <code>?</code>.</p>
+<h2>Fields and ranges</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Maximum step</th>
+<th>Special values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second</td>
+<td>0–59</td>
+<td>59</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Minute</td>
+<td>0–59</td>
+<td>59</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hour</td>
+<td>0–23</td>
+<td>23</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Day of month</td>
+<td>1–31</td>
+<td>31</td>
+<td><code>?</code>, <code>L</code>, <code>LW</code>, <code>nW</code></td>
+</tr>
+<tr>
+<td>Month</td>
+<td>1–12</td>
+<td>12</td>
+<td><code>JAN</code> through <code>DEC</code></td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td>1–7</td>
+<td>7</td>
+<td><code>SUN</code> through <code>SAT</code>, <code>?</code>, <code>L</code>, <code>dL</code>, <code>d#n</code></td>
+</tr>
+<tr>
+<td>Year</td>
+<td>1970–2199</td>
+<td>230</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table></div><p>Three-letter month and weekday names are case-insensitive. The week starts with Sunday (<code>1</code>), followed by Monday (<code>2</code>), and ends with Saturday (<code>7</code>). The ranges <code>MON-FRI</code> and <code>2-6</code> are equivalent.</p>
+<h2>Wildcards, lists, ranges, and steps</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>Every value</td>
+<td><code>*</code> in the hour field matches every hour.</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>A list of values</td>
+<td><code>8,12,18</code> matches hours 8, 12, and 18.</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>An ascending range, including both endpoints</td>
+<td><code>9-17</code> matches every hour from 9 through 17.</td>
+</tr>
+<tr>
+<td><code>*/n</code></td>
+<td>Start at the field minimum and step by n</td>
+<td><code>*/15</code> matches minutes 0, 15, 30, and 45.</td>
+</tr>
+<tr>
+<td><code>a/n</code></td>
+<td>Start at a and step by n</td>
+<td><code>5/20</code> matches minutes 5, 25, and 45.</td>
+</tr>
+<tr>
+<td><code>a-b/n</code></td>
+<td>Step by n within a range</td>
+<td><code>9-17/2</code> matches hours 9, 11, 13, 15, and 17.</td>
+</tr>
+</tbody>
+</table></div><p>Steps must be positive integers. The count restarts whenever the field rolls over. For example, <code>*/40</code> in the minute field matches 09:00, 09:40, 10:00, and 10:40. The gaps alternate between 40 and 20 minutes.</p>
+<h2>Choosing between day of month and day of week</h2>
+<p>Use <code>?</code> to leave a field unspecified. Only the day of month and day of week accept it. Set one of these fields to <code>?</code> and put your rule in the other.</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Schedule</th>
+<th>Day of month</th>
+<th>Day of week</th>
+<th>Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every day at 08:00</td>
+<td><code>*</code></td>
+<td><code>?</code></td>
+<td><code>0 0 8 * * ?</code></td>
+</tr>
+<tr>
+<td>The 1st and 15th of each month at 08:00</td>
+<td><code>1,15</code></td>
+<td><code>?</code></td>
+<td><code>0 0 8 1,15 * ?</code></td>
+</tr>
+<tr>
+<td>Mondays and Thursdays at 08:00</td>
+<td><code>?</code></td>
+<td><code>2,5</code></td>
+<td><code>0 0 8 ? * 2,5</code></td>
+</tr>
+</tbody>
+</table></div><p>To support older schedules, the parser accepts <code>*</code> in both fields. It keeps the day of month as <code>*</code> and changes the day of week to <code>?</code>. When one field has a specific rule and the other contains <code>*</code>, the parser changes that <code>*</code> to <code>?</code>. It rejects two question marks or two specific rules.</p>
+<h2>Month boundaries, weekdays, and monthly occurrences</h2>
+<p>Each special rule below must occupy its entire field. You cannot combine it with other values in a comma-separated list.</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Schedule</th>
+<th>Expression</th>
+<th>Key field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last day of the month at 23:00</td>
+<td><code>0 0 23 L * ?</code></td>
+<td>Day of month <code>L</code></td>
+</tr>
+<tr>
+<td>Last weekday of the month at 18:00</td>
+<td><code>0 0 18 LW * ?</code></td>
+<td>Day of month <code>LW</code></td>
+</tr>
+<tr>
+<td>Weekday nearest the 15th at 09:00</td>
+<td><code>0 0 9 15W * ?</code></td>
+<td>Day of month <code>15W</code></td>
+</tr>
+<tr>
+<td>Last Friday of the month at 18:00</td>
+<td><code>0 0 18 ? * 6L</code></td>
+<td>Day of week <code>6L</code></td>
+</tr>
+<tr>
+<td>Second Monday of the month at 10:00</td>
+<td><code>0 0 10 ? * 2#2</code></td>
+<td>Day of week <code>2#2</code></td>
+</tr>
+</tbody>
+</table></div><p>For <code>W</code> and <code>LW</code>, weekdays are Monday through Friday. These rules ignore public holidays and changes to the working week. The <code>nW</code> rule stays within the same month. If the 1st falls on a Saturday, <code>1W</code> selects Monday the 3rd. If the month has fewer than n days, the rule skips that month.</p>
+<p>In the day-of-week field, <code>L</code> on its own means <code>7</code>, or every Saturday. In <code>d#n</code>, d is the weekday number and n is its occurrence within the month, from 1 to 5. For example, <code>2#5</code> skips months with fewer than five Mondays.</p>
+<h2>Years and calendar dates</h2>
+<p>Omit the year for a six-field expression. To restrict the years, add a seventh field. For example, <code>0 0 9 1 1 ? 2030/2</code> runs at 09:00 on January 1 every two years starting in 2030.</p>
+<p>The preview checks actual calendar dates. The expression <code>0 0 9 29 2 ?</code> runs on February 29 in leap years only. All fields in <code>0 0 9 31 2 ?</code> are within range, but February never has 31 days, so the preview is empty.</p>
+<h2>Converting five-field expressions</h2>
+<p>Convert five-field Unix cron expressions before entering them. For example, <code>30 9 * * 1-5</code> schedules a run at 09:30 Monday through Friday. In vCrontab, use <code>0 30 9 ? * MON-FRI</code>. Add a seconds field, verify the weekday numbering, and decide which day field to leave unspecified. If your original scheduler accepts both day fields at once, check how it combines those conditions before converting the schedule.</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="More documentation" data-v-b7f2240f><a href="./en/docs/api/" data-v-b7f2240f><span data-v-b7f2240f>Previous</span>API</a><a class="next" href="./en/docs/migration/" data-v-b7f2240f><span data-v-b7f2240f>Next</span>Migration</a></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">Sitemap</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./en/docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 guide</a></div></footer><!--]--></div>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Set Up the Cron Editor in Vue 3 | vCrontab</title>
+    <meta data-page name="description" content="Install vCrontab with npm, sync a form with v-model or save on confirmation in a dialog. Learn to hide fields, switch languages and register the editor globally.">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/en/docs/guide/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/guide/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/guide/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/guide/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/en/guide.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/en/docs/guide/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="en_US">
+    <meta data-page property="og:locale:alternate" content="zh_CN">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Set Up the Cron Editor in Vue 3 | vCrontab">
+    <meta data-page property="og:description" content="Install vCrontab with npm, sync a form with v-model or save on confirmation in a dialog. Learn to hide fields, switch languages and register the editor globally.">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page property="og:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page name="twitter:title" content="Set Up the Cron Editor in Vue 3 | vCrontab">
+    <meta data-page name="twitter:description" content="Install vCrontab with npm, sync a form with v-model or save on confirmation in a dialog. Learn to hide fields, switch languages and register the editor globally.">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Set Up the Cron Editor in Vue 3","description":"Install vCrontab with npm, sync a form with v-model or save on confirmation in a dialog. Learn to hide fields, switch languages and register the editor globally.","url":"https://small-stone.github.io/vCrontab/dist/en/docs/guide/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab-en.png","inLanguage":"en","isAccessibleForFree":true,"headline":"Set Up the Cron Editor in Vue 3","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./en/docs/guide/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./en/"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm version"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm version" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="Monthly npm downloads"><img src="https://img.shields.io/npm/dm/vcrontab" alt="Monthly npm downloads" width="144" height="20"></a></div></div><nav aria-label="Main navigation"><!--[--><a href="./en/">Builder</a><a href="./en/examples/">Examples</a><a href="./en/docs/guide/" aria-current="page">Docs</a><!--]--></nav><div class="utilities"><a href="./docs/guide/" class="locale-switch" hreflang="zh-CN" lang="zh-CN" aria-label="切换到简体中文" title="切换到简体中文"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>中文</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="Documentation" data-v-b7f2240f><!--[--><a href="./en/docs/guide/" aria-current="page" data-v-b7f2240f>Get started</a><a href="./en/docs/api/" data-v-b7f2240f>API</a><a href="./en/docs/syntax/" data-v-b7f2240f>Cron syntax</a><a href="./en/docs/migration/" data-v-b7f2240f>Migration</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>Getting started</h1>
+<p>Use <code>v-model</code> to keep a form in sync as the user edits a schedule. In a dialog, use <code>@fill</code> to save changes only after confirmation. Both approaches let you load an existing cron expression into the editor.</p>
+<h2>Install</h2>
+<p>Install vCrontab in a Vue 3 project running version 3.3 or later. The component comes with its own stylesheet and works without Element UI.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Terminal <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>npm install vcrontab@1</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>Edit a schedule in a form</h2>
+<p>Paste this example into a Vue single-file component. The initial schedule runs every hour at minutes 0, 15, 30, and 45, each time at second 0.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Vue <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+
+const cron = ref(&#39;0 */15 * * * ?&#39;)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;VCrontab v-model=&quot;cron&quot; locale=&quot;en&quot; :show-actions=&quot;false&quot; /&gt;
+  &lt;p&gt;Current expression &lt;code&gt;{{ cron }}&lt;/code&gt;&lt;/p&gt;
+&lt;/template&gt;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Each valid change updates <code>cron</code>. You can also assign a new value in your script. For example, setting <code>cron.value = '0 0 9 ? * 2-6'</code> updates both the editor and the preview to show a schedule that runs at 09:00 Monday through Friday.</p>
+<h2>Save on confirmation in a dialog</h2>
+<p>Pass the saved expression to the <code>expression</code> prop and handle the save in <code>@fill</code>. Clicking <strong>Confirm</strong> emits <code>fill</code> followed by <code>hide</code>. Clicking <strong>Cancel</strong> emits only <code>hide</code>.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Vue <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>&lt;script setup lang=&quot;ts&quot;&gt;
+import { nextTick, ref } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+
+const saved = ref(&#39;0 0 9 ? * 2-6&#39;)
+const dialog = ref&lt;HTMLDialogElement | null&gt;(null)
+const editing = ref(false)
+
+async function openEditor() {
+  editing.value = true
+  await nextTick()
+  dialog.value?.showModal()
+}
+
+function closeEditor() {
+  dialog.value?.close()
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button type=&quot;button&quot; @click=&quot;openEditor&quot;&gt;Edit schedule&lt;/button&gt;
+  &lt;code&gt;{{ saved }}&lt;/code&gt;
+  &lt;dialog ref=&quot;dialog&quot; @close=&quot;editing = false&quot;&gt;
+    &lt;VCrontab
+      v-if=&quot;editing&quot;
+      locale=&quot;en&quot;
+      :expression=&quot;saved&quot;
+      @fill=&quot;saved = $event&quot;
+      @hide=&quot;closeEditor&quot;
+    /&gt;
+  &lt;/dialog&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+dialog {
+  width: min(900px, 90vw);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+}
+&lt;/style&gt;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>When the dialog closes, <code>v-if</code> unmounts the editor and discards unsaved edits. The next time the dialog opens, the editor reads the latest <code>saved</code> value. Binding <code>saved</code> directly with <code>v-model</code> would update it before the user confirms.</p>
+<h2>Simplify the editor</h2>
+<p>This example hides the seconds and year controls and turns off the preview. The initial expression sets seconds to <code>0</code>, a useful starting point for forms that only need minute-level precision.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Vue <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+
+const cron = ref(&#39;0 0 8 * * ?&#39;)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;VCrontab
+    v-model=&quot;cron&quot;
+    locale=&quot;en&quot;
+    :hide-component=&quot;[&#39;second&#39;, &#39;year&#39;]&quot;
+    :show-preview=&quot;false&quot;
+    :show-actions=&quot;false&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Hiding fields only changes the interface. The editor still returns the full expression in the original field order. If a field must have a specific value, check it with <a href="./en/docs/api/">parseCron</a> before saving.</p>
+<h2>Switch languages</h2>
+<p>The interface defaults to Simplified Chinese. Set <code>locale=&quot;en&quot;</code> to display field names, buttons, and error messages in English. Changing the language leaves the time zone and weekday numbering unchanged.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>Vue <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+
+const cron = ref(&#39;0 0 8 * * ?&#39;)
+const locale = ref&lt;&#39;zh-CN&#39; | &#39;en&#39;&gt;(&#39;en&#39;)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;select v-model=&quot;locale&quot; aria-label=&quot;Editor language&quot;&gt;
+    &lt;option value=&quot;en&quot;&gt;English&lt;/option&gt;
+    &lt;option value=&quot;zh-CN&quot;&gt;简体中文&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;VCrontab v-model=&quot;cron&quot; :locale=&quot;locale&quot; :show-actions=&quot;false&quot; /&gt;
+&lt;/template&gt;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>Register globally</h2>
+<p>If several pages use the editor, register it and load the stylesheet once in your application entry point.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { createApp } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+import App from &#39;./App.vue&#39;
+
+createApp(App).use(VCrontab).mount(&#39;#app&#39;)</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>You can now use <code>&lt;VCrontab locale=&quot;en&quot; /&gt;</code> directly in your templates. See the <a href="./en/docs/api/">component and function API</a> for more options and <a href="./en/docs/syntax/">cron syntax</a> for help writing expressions.</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="More documentation" data-v-b7f2240f><!----><a class="next" href="./en/docs/api/" data-v-b7f2240f><span data-v-b7f2240f>Next</span>API</a></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">Sitemap</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./en/docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 guide</a></div></footer><!--]--></div>
+  </body>
+</html>

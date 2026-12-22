@@ -1,25 +1,37 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onUnmounted, shallowRef, watchEffect } from 'vue'
+import { computed, defineAsyncComponent, onMounted, shallowRef } from 'vue'
 import { version } from '../package.json'
 import VCrontab from '../src'
 import Icon from '../src/components/Icon.vue'
 import FlipClock from './FlipClock.vue'
 import ExamplesPage from './ExamplesPage.vue'
 import { examples } from './examples'
-import { useSiteLocale } from './i18n'
+import { messages } from './i18n'
+import { pagePath, type Route } from './routes'
+import BuilderGuide from './BuilderGuide.vue'
 
 const DocsPage = defineAsyncComponent(() => import('./DocsPage.vue'))
 const repo = 'https://github.com/small-stone/vCrontab'
-const { locale, t, target, switchLanguage } = useSiteLocale()
+const props = defineProps<Route>()
+const emit = defineEmits<{ openBuilder: [] }>()
+const t = computed(() => messages[props.locale])
+const target = computed(() => (props.locale === 'en' ? 'zh-CN' : 'en'))
+const versionImage = shallowRef<HTMLImageElement>()
+const downloadsImage = shallowRef<HTMLImageElement>()
 const versionFailed = shallowRef(false)
 const downloadsFailed = shallowRef(false)
-const nav = computed(() => [
-  { path: '', label: t.value.builder },
-  { path: 'examples', label: t.value.examples },
-  { path: 'docs', label: t.value.docs },
-])
-const route = shallowRef('')
-const page = computed(() => route.value.split('/')[0])
+const nav = computed(
+  () =>
+    [
+      { path: 'builder', label: t.value.builder, active: props.page === 'builder' },
+      { path: 'examples', label: t.value.examples, active: props.page === 'examples' },
+      {
+        path: 'guide',
+        label: t.value.docs,
+        active: props.page !== 'builder' && props.page !== 'examples',
+      },
+    ] as const,
+)
 const cron = shallowRef(examples[0].value)
 const revision = shallowRef(0)
 const dark = shallowRef(false)
@@ -32,30 +44,21 @@ function changeTheme(value: boolean) {
     /* storage disabled */
   }
 }
-try {
-  changeTheme(localStorage.getItem('vc-theme') === 'dark')
-} catch {
-  /* default light */
-}
-function navigate() {
-  const url = location.hash.slice(2)
-  route.value = nav.value.some((entry) => url.split('/')[0] === entry.path) ? url : ''
-  window.scrollTo(0, 0)
-}
-navigate()
-watchEffect(() => {
-  document.documentElement.lang = locale.value
-  const title =
-    page.value === 'docs' ? t.value.docs : page.value === 'examples' ? t.value.examples : t.value.heading
-  document.title = 'vCrontab · ' + title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t.value.description)
+onMounted(() => {
+  // A prerendered image can finish loading before Vue attaches the error handler.
+  if (versionImage.value?.complete && !versionImage.value.naturalWidth) versionFailed.value = true
+  if (downloadsImage.value?.complete && !downloadsImage.value.naturalWidth) downloadsFailed.value = true
+  try {
+    changeTheme(localStorage.getItem('vc-theme') === 'dark')
+  } catch {
+    /* default light */
+  }
 })
-window.addEventListener('hashchange', navigate)
-onUnmounted(() => window.removeEventListener('hashchange', navigate))
+
 function load(value: string) {
   cron.value = value
   revision.value++
-  if (page.value !== '') location.hash = '/'
+  if (props.page !== 'builder') emit('openBuilder')
 }
 </script>
 
@@ -63,7 +66,9 @@ function load(value: string) {
   <header class="mast">
     <div class="wrap">
       <div class="identity">
-        <a class="brand" href="#/"><img src="/logo.svg" alt="" width="36" height="36" />vCrontab</a>
+        <a class="brand" :href="pagePath('builder', locale)"
+          ><img :src="'./logo.svg'" alt="" width="36" height="36" />vCrontab</a
+        >
         <div class="npm-badges">
           <a
             href="https://www.npmjs.com/package/vcrontab"
@@ -74,6 +79,7 @@ function load(value: string) {
             <span v-if="versionFailed">npm v{{ version }}</span>
             <img
               v-else
+              ref="versionImage"
               src="https://img.shields.io/npm/v/vcrontab"
               :alt="t.npmVersion"
               width="80"
@@ -90,6 +96,7 @@ function load(value: string) {
             <span v-if="downloadsFailed">{{ t.npmDownloads }}</span>
             <img
               v-else
+              ref="downloadsImage"
               src="https://img.shields.io/npm/dm/vcrontab"
               :alt="t.npmDownloads"
               width="144"
@@ -103,23 +110,23 @@ function load(value: string) {
         <a
           v-for="item of nav"
           :key="item.path"
-          :href="'#/' + item.path"
-          :aria-current="page === item.path ? 'page' : undefined"
+          :href="pagePath(item.path, locale)"
+          :aria-current="item.active ? 'page' : undefined"
         >
           {{ item.label }}
         </a>
       </nav>
       <div class="utilities">
-        <button
-          type="button"
+        <a
+          :href="pagePath(page, target)"
           class="locale-switch"
+          :hreflang="target"
           :lang="target"
           :aria-label="t.switchLanguage"
           :title="t.switchLanguage"
-          @click="switchLanguage"
         >
           <Icon name="globe" />{{ t.language }}
-        </button>
+        </a>
         <a :href="repo" target="_blank" rel="noopener" :aria-label="t.repository" :title="t.repository">
           <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
             <path
@@ -134,7 +141,7 @@ function load(value: string) {
     </div>
   </header>
   <main class="wrap">
-    <DocsPage v-if="page === 'docs'" :locale="locale" :page="route.split('/')[1] ?? 'guide'" />
+    <DocsPage v-if="page !== 'builder' && page !== 'examples'" :locale="locale" :page="page" />
     <ExamplesPage v-else-if="page === 'examples'" :locale="locale" @load="load" />
     <template v-else>
       <section class="hero">
@@ -150,19 +157,21 @@ function load(value: string) {
             >
               {{ item.name[locale] }}
             </button>
-            <a href="#/examples">{{ t.more }} <Icon name="arrow" /></a>
+            <a :href="pagePath('examples', locale)">{{ t.more }} <Icon name="arrow" /></a>
           </div>
         </div>
         <FlipClock class="art" />
       </section>
       <VCrontab :key="revision" v-model="cron" :locale="locale" :show-actions="false" />
+      <BuilderGuide :locale="locale" />
     </template>
   </main>
   <footer class="wrap">
     <span>vCrontab <span class="dot">·</span> MIT License</span>
     <div class="footer-links">
+      <a href="./sitemap.xml">{{ t.sitemap }}</a>
       <a href="./llms.txt" lang="en">llms.txt</a>
-      <a href="#/docs/guide"><Icon name="book" />{{ t.guide }}</a>
+      <a :href="pagePath('guide', locale)"><Icon name="book" />{{ t.guide }}</a>
     </div>
   </footer>
 </template>

@@ -58,6 +58,26 @@ button {
   width: min(1120px, 91%);
   margin: 0 auto;
 }
+.notice {
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (scripting: none) {
+  .mast .utilities button,
+  .hero .art,
+  .chips button,
+  .examples .chips,
+  .vcrontab,
+  .example figcaption button {
+    display: none;
+  }
+  .hero .intro,
+  .hero .intro p {
+    width: 100%;
+    max-width: 100%;
+  }
+}
 .mast {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -249,7 +269,8 @@ footer.wrap {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px 18px;
+  flex-wrap: wrap;
 }
 footer a {
   display: inline-flex;

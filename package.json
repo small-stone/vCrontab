@@ -49,12 +49,13 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "lib": "vite build --mode library && vue-tsc -p tsconfig.lib.json",
-    "build:site": "vite build",
+    "build:site": "node scripts/build-site.mjs",
     "build": "npm run lib && npm run build:site",
     "prepack": "npm run lib",
     "prepublishOnly": "npm run typecheck && npm test",
-    "format": "prettier --write src site tests vite.config.ts",
-    "test:site": "npm run build:site && node tests/site.mjs"
+    "format": "prettier --write src site scripts tests vite.config.ts",
+    "test:seo": "node tests/seo.mjs",
+    "test:site": "npm run build:site && npm run test:seo && node tests/site.mjs"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",

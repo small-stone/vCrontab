@@ -15,16 +15,27 @@ try {
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   page.on('console', (msg) => {
+    if (/hydration/i.test(msg.text())) errors.push(msg.text())
     if (msg.type() === 'error' || msg.type() === 'warning') console.log(msg.text())
   })
   const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' })
+  const checkRoute = async (path) => {
+    await page.waitForURL(new URL(path, url).href)
+    const canonical = 'https://small-stone.github.io/vCrontab/dist/' + path
+    await page.locator(`link[rel="canonical"][href="${canonical}"]`).waitFor({ state: 'attached' })
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical)
+    assert.equal(
+      await page.locator('html').getAttribute('lang'),
+      path.startsWith('en/') ? 'en' : 'zh-CN',
+    )
+  }
+  const prefix = (lang) => (lang === 'en' ? 'en/' : '')
   const switchTo = async (lang) => {
-    const { hash } = new URL(page.url())
-    await button(lang === 'en' ? 'Switch to English' : '切换到简体中文').click()
-    await page.locator(`html[lang="${lang}"] button.locale-switch`).waitFor()
-    const current = new URL(page.url())
-    assert.equal(current.hash, hash)
-    assert.equal(current.searchParams.get('lang'), lang)
+    const path = prefix(lang) + page.url().slice(url.length).replace(/^en\//, '')
+    const link = page.getByRole('link', { name: lang === 'en' ? 'Switch to English' : '切换到简体中文' })
+    assert.equal(await link.evaluate((a) => a.href), new URL(path, url).href)
+    await link.click()
+    await checkRoute(path)
   }
   const checkWidth = async (name, width, height = 920) => {
     await page.setViewportSize({ width, height })
@@ -35,7 +46,16 @@ try {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     assert.ok(overflow < 2, name + ' scroll overflow ' + overflow)
   }
+  const openDoc = async (key, lang) => {
+    const links = page.locator('.sidebar a')
+    await links.first().waitFor()
+    const hrefs = await links.evaluateAll((items) => items.map((a) => a.href))
+    const index = hrefs.indexOf(new URL(prefix(lang) + 'docs/' + key + '/', url).href)
+    assert.notEqual(index, -1, 'Missing document link: ' + key)
+    await links.nth(index).click()
+  }
   const checkDoc = async (key, lang, width) => {
+    await checkRoute(prefix(lang) + 'docs/' + key + '/')
     // Wait for the requested article, not the heading from the previous async import.
     const file = new URL(`../docs/${lang === 'en' ? 'en/' : ''}${key}.md`, import.meta.url)
     const title = (await readFile(file, 'utf8')).match(/^# (.+)$/m)[1].trim()
@@ -60,6 +80,7 @@ try {
   )
   const badges = page.locator('.npm-badges')
   await page.goto(url)
+  await checkRoute('')
   assert.deepEqual(
     await badges
       .locator('a img')
@@ -104,7 +125,8 @@ try {
   assert.equal(await page.locator('.code code').textContent(), '0 0 9 ? * 2#1')
   await button('重置').click()
   assert.equal(await page.locator('.code code').textContent(), '* * * * * ?')
-  await page.getByText('示例库', { exact: true }).click()
+  await page.locator('header nav').getByRole('link', { name: '示例库' }).click()
+  await checkRoute('examples/')
   await checkWidth('examples', 1152)
   const total = await page.locator('.collection code').count()
   await button('每月').click()
@@ -120,34 +142,55 @@ try {
   await switchTo('zh-CN')
   await button(/^每月第二个周五/).click()
   assert.equal(await page.locator('.code code').textContent(), '0 30 17 ? * 6#2')
-  await page.getByText('使用文档', { exact: true }).click()
+  await page.locator('header nav').getByRole('link', { name: '使用文档' }).click()
   await checkDoc('guide', 'zh-CN', 1360)
   await copyInstall('复制代码')
-  for (const k of ['api', 'migration', 'syntax']) {
-    await page.locator('.sidebar a[href="#/docs/' + k + '"]').click()
+  const metadata = () =>
+    page.evaluate(() => [document.title, document.querySelector('meta[name="description"]').content])
+  const guide = await metadata()
+  await openDoc('api', 'zh-CN')
+  await checkDoc('api', 'zh-CN', 390)
+  const api = await metadata()
+  assert.ok(api.every((value, i) => value && value !== guide[i]))
+  await page.goBack()
+  await checkRoute('docs/guide/')
+  assert.deepEqual(await metadata(), guide)
+  await page.goForward()
+  await checkRoute('docs/api/')
+  assert.deepEqual(await metadata(), api)
+  for (const k of ['migration', 'syntax']) {
+    await openDoc(k, 'zh-CN')
     await checkDoc(k, 'zh-CN', 390)
   }
   await switchTo('en')
   await checkDoc('syntax', 'en', 320)
   for (const k of ['api', 'migration', 'guide']) {
-    await page.locator('.sidebar a[href="#/docs/' + k + '"]').click()
+    await openDoc(k, 'en')
     await checkDoc(k, 'en', 320)
   }
   await copyInstall('Copy code')
 
   // A clean URL should use the saved choice, but an explicit language takes precedence.
   await page.goto(url)
+  await checkRoute('en/')
   await page.locator('html[lang="en"] ol li').first().waitFor()
   assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Builder', 'Examples', 'Docs'])
   await checkWidth('English builder', 320)
   assert.ok(await page.locator('.art').isHidden())
   await page.goto(url + '?lang=zh-CN#/examples')
+  await checkRoute('examples/')
   await page.locator('html[lang="zh-CN"] .collection').waitFor()
   await button('每月').waitFor()
+  await page.goto(url + '?lang=en#/docs/api')
+  await checkDoc('api', 'en', 390)
+  await page.goto(new URL('en/docs/migration/', url).href)
+  await checkDoc('migration', 'en', 768)
+  await page.reload()
+  await checkDoc('migration', 'en', 390)
   await page.route('https://img.shields.io/npm/**', (route) =>
     route.fulfill({ contentType: 'image/svg+xml', body: '' }),
   )
-  await page.goto(url + '?lang=en')
+  await page.goto(new URL('en/', url).href)
   await badges.getByRole('link', { name: /^npm v\d/ }).waitFor()
   await badges.getByText('Monthly npm downloads').waitFor()
   await checkWidth('badge fallbacks', 320)

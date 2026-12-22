@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Vue 3 迁移指南（0.x 升级到 1.x） | vCrontab</title>
+    <meta data-page name="description" content="将旧版 Cron 编辑器迁移到 Vue 3，更新依赖、组件注册和样式导入。通过示例核对已保存的星期编号、年月日和未来执行时间。">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/docs/migration/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/migration/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/migration/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/migration/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/migration.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/docs/migration/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="zh_CN">
+    <meta data-page property="og:locale:alternate" content="en_US">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Vue 3 迁移指南（0.x 升级到 1.x） | vCrontab">
+    <meta data-page property="og:description" content="将旧版 Cron 编辑器迁移到 Vue 3，更新依赖、组件注册和样式导入。通过示例核对已保存的星期编号、年月日和未来执行时间。">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page property="og:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page name="twitter:title" content="Vue 3 迁移指南（0.x 升级到 1.x） | vCrontab">
+    <meta data-page name="twitter:description" content="将旧版 Cron 编辑器迁移到 Vue 3，更新依赖、组件注册和样式导入。通过示例核对已保存的星期编号、年月日和未来执行时间。">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab 编辑器显示每 15 分钟执行一次的规则和未来 5 次执行时间">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Vue 3 迁移指南（0.x 升级到 1.x）","description":"将旧版 Cron 编辑器迁移到 Vue 3，更新依赖、组件注册和样式导入。通过示例核对已保存的星期编号、年月日和未来执行时间。","url":"https://small-stone.github.io/vCrontab/dist/docs/migration/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab.png","inLanguage":"zh-CN","isAccessibleForFree":true,"headline":"Vue 3 迁移指南（0.x 升级到 1.x）","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./docs/migration/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm 版本"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm 版本" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="npm 月下载量"><img src="https://img.shields.io/npm/dm/vcrontab" alt="npm 月下载量" width="144" height="20"></a></div></div><nav aria-label="主导航"><!--[--><a href="./">生成器</a><a href="./examples/">示例库</a><a href="./docs/guide/" aria-current="page">使用文档</a><!--]--></nav><div class="utilities"><a href="./en/docs/migration/" class="locale-switch" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>EN</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="切换深色模式"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="文档目录" data-v-b7f2240f><!--[--><a href="./docs/guide/" data-v-b7f2240f>快速开始</a><a href="./docs/api/" data-v-b7f2240f>组件 API</a><a href="./docs/syntax/" data-v-b7f2240f>Cron 语法</a><a href="./docs/migration/" aria-current="page" data-v-b7f2240f>迁移指南</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>从 0.x 迁移到 1.x</h1>
+<p>1.x 面向 Vue 3.3 及以上的 3.x 项目。升级前先确认宿主应用已经迁移到 Vue 3。原来使用 <code>expression</code>、<code>fill</code> 和 <code>hide</code> 的弹窗可以继续沿用这些接口。</p>
+<h2>更新依赖和样式</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>终端 <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>npm install vcrontab@1</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>在应用入口或使用组件的页面中加载 <code>vcrontab/style.css</code>。新版不依赖 Element UI。如果应用的其他页面仍在使用 UI 库，请单独检查这些页面的迁移需求。</p>
+<h2>更新注册方式</h2>
+<p>原入口中的 <code>Vue.use(vcrontab)</code> 改为在 Vue 3 应用实例上调用 <code>use</code>。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { createApp } from &#39;vue&#39;
+import VCrontab from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;
+import App from &#39;./App.vue&#39;
+
+const app = createApp(App)
+app.use(VCrontab)
+app.mount(&#39;#app&#39;)</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>全局注册保留了小写的 <code>&lt;vcrontab /&gt;</code>。使用 <code>&lt;script setup&gt;</code> 的页面也可以直接导入 <code>VCrontab</code>，省去全局注册。</p>
+<h2>选择保存时机</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>原来的做法</th>
+<th>升级后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弹窗打开时传 <code>expression</code>，点击确定后回填</td>
+<td>继续用 <code>:expression</code> 和 <code>@fill</code>，用 <code>@hide</code> 关闭弹窗</td>
+</tr>
+<tr>
+<td>编辑时希望外部表单同步更新</td>
+<td>用 <code>v-model</code>，按需设置 <code>:show-actions=&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td>用 <code>hideComponent</code> 隐藏月份</td>
+<td>使用 <code>:hide-component=&quot;['month']&quot;</code></td>
+</tr>
+<tr>
+<td>需要隐藏时间预览</td>
+<td>设置 <code>:show-preview=&quot;false&quot;</code></td>
+</tr>
+</tbody>
+</table></div><p>旧示例中的 <code>:visible.sync</code> 属于弹窗组件。Vue 3 下可按所用弹窗的 API 绑定可见状态，或直接参考 <a href="./docs/guide/">原生弹窗示例</a>。</p>
+<h2>检查已保存的规则</h2>
+<p>建议先拿几条真实计划做对照，尤其是周、年、月末和最近工作日。解析通过只能说明字段合法，还需要确认具体时间符合业务预期。</p>
+<ul>
+<li>星期采用 <code>1</code> 为周日、<code>7</code> 为周六的编号。周一到周五用 <code>2-6</code> 或 <code>MON-FRI</code>。旧界面曾把 <code>1</code> 标为周一，迁移时请对照实际调度器核实。</li>
+<li><code>d#n</code> 的星期在前，序号在后。例如每月第二个周五写作 <code>6#2</code>。</li>
+<li>小时为 0–23，日和月从 1 开始。旧版本可能生成了超出范围的小时，或把月、日写成了 <code>0</code>，这些记录需要按原意修正。</li>
+<li>隐藏字段仍保留在完整表达式中。若后端只接受五字段，需先确认秒、年份和星期的转换规则。</li>
+<li>日期和星期的选择会相互配合，切换星期不再清空年份。修改年份也会保留原来的月、日和时间。</li>
+</ul>
+<h2>批量核对示例</h2>
+<p>先只读预览旧记录。下面的代码会分别报告语法错误、没有后续执行时间的计划，以及可以核对的执行时间。</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> 复制代码</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { nextRuns } from &#39;vcrontab&#39;
+
+const saved = [&#39;0 0 9 ? * 2-6&#39;, &#39;0 0 25 * * ?&#39;, &#39;0 0 8 31 2 ?&#39;]
+const from = new Date()
+
+for (const expression of saved) {
+  try {
+    const runs = nextRuns(expression, from, 3)
+    console.log(expression, runs.length
+      ? runs.map(date =&gt; date.toLocaleString())
+      : &#39;没有后续执行时间&#39;)
+  } catch (error) {
+    console.warn(expression, error instanceof Error ? error.message : error)
+  }
+}</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>预览使用本地时区。请在与目标调度器相同的时区下核对结果。字段规则详见 <a href="./docs/syntax/">Cron 语法</a>。</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="相邻文档" data-v-b7f2240f><a href="./docs/syntax/" data-v-b7f2240f><span data-v-b7f2240f>上一篇</span>Cron 语法</a><!----></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">站点地图</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 接入指南</a></div></footer><!--]--></div>
+  </body>
+</html>

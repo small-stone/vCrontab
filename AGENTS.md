@@ -22,7 +22,9 @@ Use npm with Node.js 24 as specified in `.nvmrc`. Run `npm ci` to install depend
 
 - `npm run typecheck` checks TypeScript and Vue templates.
 - `npm test` runs the parser, calendar, summary and component tests.
-- `npm run test:site` builds the site and checks it in a local Chrome installation with Playwright.
+- `npm run test:site` builds the site, validates the static output and checks it in a local Chrome installation with Playwright. Use `npm run test:seo` to check an existing build without Chrome.
 - `npm run build` builds the npm library in `lib/` and the site in `dist/`. Use `npm run build:site` for site-only changes.
+
+[site/routes.ts](site/routes.ts) defines the public URLs. The build renders [site/App.vue](site/App.vue) into HTML for each route and emits a sitemap. Keep the initial render independent of browser APIs and check the page titles and descriptions in [site/metadata.ts](site/metadata.ts) when adding content.
 
 GitHub Pages serves the repository root and the built site under `dist/`. Edit the source files and rebuild before committing the corresponding generated site files. When public behavior changes, update the relevant Chinese and English examples, API notes and [llms.txt](llms.txt).

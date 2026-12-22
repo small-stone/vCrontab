@@ -3,19 +3,24 @@ import { computed, onUnmounted, shallowRef, watch } from 'vue'
 import MarkdownIt from 'markdown-it'
 import type { CronLocale } from '../src'
 import { messages } from './i18n'
+import { docPages as pages, pagePath } from './routes'
 
-const props = defineProps<{ page: string; locale: CronLocale }>()
+const props = defineProps<{ page: (typeof pages)[number]; locale: CronLocale }>()
 const t = computed(() => messages[props.locale])
-const pages = ['guide', 'api', 'syntax', 'migration'] as const
-const current = computed(() => pages.find((key) => key === props.page) ?? pages[0])
-const index = computed(() => pages.indexOf(current.value))
-const sources = import.meta.glob<string>('../docs/**/*.md', { query: '?raw', import: 'default' })
+const index = computed(() => pages.indexOf(props.page))
+// This module is lazy-loaded on documentation routes. Keep its Markdown synchronous
+// so a direct visit hydrates the same article that was rendered at build time.
+const sources = import.meta.glob<string>('../docs/**/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
 
 const md = new MarkdownIt({ html: false })
 md.renderer.rules.link_open = (tokens, i, options, _env, renderer) => {
   const token = tokens[i]
   const target = pages.find((key) => token.attrGet('href') === key + '.md')
-  if (target) token.attrSet('href', '#/docs/' + target)
+  if (target) token.attrSet('href', pagePath(target, props.locale))
   return renderer.renderToken(tokens, i, options)
 }
 md.renderer.rules.table_open = () => '<div class="table-wrap"><table>'
@@ -47,32 +52,16 @@ function renderDocument(source: string) {
   return result
 }
 
-const blocks = shallowRef<Block[]>([])
-const error = shallowRef(false)
+const blocks = computed(() => {
+  const folder = props.locale === 'en' ? '../docs/en/' : '../docs/'
+  return renderDocument(sources[folder + props.page + '.md'])
+})
 const notice = shallowRef<{ id: number; message: string }>()
 let timer: ReturnType<typeof setTimeout>
 onUnmounted(() => clearTimeout(timer))
-
-watch(
-  [current, () => props.locale],
-  async ([doc, locale], _, onCleanup) => {
-    let cancelled = false
-    onCleanup(() => {
-      cancelled = true
-    })
-    notice.value = undefined
-    blocks.value = []
-    error.value = false
-    try {
-      const folder = locale === 'en' ? '../docs/en/' : '../docs/'
-      const source = await sources[folder + doc + '.md']()
-      if (!cancelled) blocks.value = renderDocument(source)
-    } catch {
-      if (!cancelled) error.value = true
-    }
-  },
-  { immediate: true },
-)
+watch(blocks, () => {
+  notice.value = undefined
+})
 
 async function copyCode(code: string, id: number, event: MouseEvent) {
   const button = event.currentTarget as HTMLButtonElement
@@ -99,14 +88,12 @@ async function copyCode(code: string, id: number, event: MouseEvent) {
       <a
         v-for="item in pages"
         :key="item"
-        :href="'#/docs/' + item"
-        :aria-current="item === current ? 'page' : undefined"
+        :href="pagePath(item, locale)"
+        :aria-current="item === page ? 'page' : undefined"
         >{{ t.pages[item] }}</a
       >
     </nav>
     <article class="article">
-      <p v-if="error" role="alert">{{ t.error }}</p>
-      <p v-else-if="!blocks.length" role="status">{{ t.loading }}</p>
       <template v-for="(block, i) in blocks" :key="i">
         <div v-if="'html' in block" class="prose" v-html="block.html"></div>
         <figure v-else class="example">
@@ -134,10 +121,10 @@ async function copyCode(code: string, id: number, event: MouseEvent) {
         </figure>
       </template>
       <nav v-if="blocks.length" class="pager" :aria-label="t.pager">
-        <a v-if="index > 0" :href="'#/docs/' + pages[index - 1]">
+        <a v-if="index > 0" :href="pagePath(pages[index - 1], locale)">
           <span>{{ t.previous }}</span>{{ t.pages[pages[index - 1]] }}
         </a>
-        <a v-if="index + 1 < pages.length" class="next" :href="'#/docs/' + pages[index + 1]">
+        <a v-if="index + 1 < pages.length" class="next" :href="pagePath(pages[index + 1], locale)">
           <span>{{ t.next }}</span>{{ t.pages[pages[index + 1]] }}
         </a>
       </nav>

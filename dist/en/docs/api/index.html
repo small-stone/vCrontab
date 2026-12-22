@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../../">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+    <title data-page>Vue 3 Cron Component and TypeScript API | vCrontab</title>
+    <meta data-page name="description" content="Explore vCrontab props, events and field types. Use parseCron, formatCron and nextRuns to validate expressions, format fields and calculate upcoming runs.">
+    <link data-page rel="canonical" href="https://small-stone.github.io/vCrontab/dist/en/docs/api/">
+    <link data-page rel="alternate" hreflang="zh-CN" href="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <link data-page rel="alternate" hreflang="en" href="https://small-stone.github.io/vCrontab/dist/en/docs/api/">
+    <link data-page rel="alternate" hreflang="x-default" href="https://small-stone.github.io/vCrontab/dist/docs/api/">
+    <link data-page rel="alternate" type="text/markdown" href="https://small-stone.github.io/vCrontab/docs/en/api.md">
+    <meta data-page property="og:type" content="article">
+    <meta data-page property="og:url" content="https://small-stone.github.io/vCrontab/dist/en/docs/api/">
+    <meta data-page property="og:site_name" content="vCrontab">
+    <meta data-page property="og:locale" content="en_US">
+    <meta data-page property="og:locale:alternate" content="zh_CN">
+    <meta data-page name="twitter:card" content="summary_large_image">
+    <meta data-page property="og:title" content="Vue 3 Cron Component and TypeScript API | vCrontab">
+    <meta data-page property="og:description" content="Explore vCrontab props, events and field types. Use parseCron, formatCron and nextRuns to validate expressions, format fields and calculate upcoming runs.">
+    <meta data-page property="og:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page property="og:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page name="twitter:title" content="Vue 3 Cron Component and TypeScript API | vCrontab">
+    <meta data-page name="twitter:description" content="Explore vCrontab props, events and field types. Use parseCron, formatCron and nextRuns to validate expressions, format fields and calculate upcoming runs.">
+    <meta data-page name="twitter:image" content="https://small-stone.github.io/vCrontab/assets/vcrontab-en.png">
+    <meta data-page name="twitter:image:alt" content="vCrontab showing a 15-minute schedule and the next five runs">
+    <meta data-page property="og:image:type" content="image/png">
+    <meta data-page property="og:image:width" content="1968">
+    <meta data-page property="og:image:height" content="1414">
+    <script data-page type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Vue 3 Cron Component and TypeScript API","description":"Explore vCrontab props, events and field types. Use parseCron, formatCron and nextRuns to validate expressions, format fields and calculate upcoming runs.","url":"https://small-stone.github.io/vCrontab/dist/en/docs/api/","image":"https://small-stone.github.io/vCrontab/assets/vcrontab-en.png","inLanguage":"en","isAccessibleForFree":true,"headline":"Vue 3 Cron Component and TypeScript API","about":{"@type":"SoftwareSourceCode","@id":"https://github.com/small-stone/vCrontab#source","name":"vCrontab","url":"https://www.npmjs.com/package/vcrontab","codeRepository":"https://github.com/small-stone/vCrontab","license":"https://github.com/small-stone/vCrontab/blob/master/LICENSE","programmingLanguage":"TypeScript","runtimePlatform":"Vue 3.3+ (3.x)"}}</script>
+    <script type="module" crossorigin src="./assets/index-CRBrZngu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-IQzsLSJE.css">
+  </head>
+  <body>
+    <div id="app" data-route="./en/docs/api/"><!--[--><header class="mast"><div class="wrap"><div class="identity"><a class="brand" href="./en/"><img src="./logo.svg" alt="" width="36" height="36">vCrontab</a><div class="npm-badges"><a href="https://www.npmjs.com/package/vcrontab" target="_blank" rel="noopener" title="npm version"><img src="https://img.shields.io/npm/v/vcrontab" alt="npm version" width="80" height="20"></a><a href="https://api.npmjs.org/downloads/point/last-month/vcrontab" target="_blank" rel="noopener" title="Monthly npm downloads"><img src="https://img.shields.io/npm/dm/vcrontab" alt="Monthly npm downloads" width="144" height="20"></a></div></div><nav aria-label="Main navigation"><!--[--><a href="./en/">Builder</a><a href="./en/examples/">Examples</a><a href="./en/docs/guide/" aria-current="page">Docs</a><!--]--></nav><div class="utilities"><a href="./docs/api/" class="locale-switch" hreflang="zh-CN" lang="zh-CN" aria-label="切换到简体中文" title="切换到简体中文"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 1120 0 M2 12h20 M12 2a15 15 0 010 20 15 15 0 010-20"></path></svg>中文</a><a href="https://github.com/small-stone/vCrontab" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 00-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 015.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.15c0 .31.21.68.8.56A11.6 11.6 0 0012 .7Z"></path></svg></a><button aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13.2A9 9 0 1110.8 3 7.5 7.5 0 0021 13.2Z"></path></svg></button></div></div></header><main class="wrap"><div class="docs" data-v-b7f2240f><nav class="sidebar" aria-label="Documentation" data-v-b7f2240f><!--[--><a href="./en/docs/guide/" data-v-b7f2240f>Get started</a><a href="./en/docs/api/" aria-current="page" data-v-b7f2240f>API</a><a href="./en/docs/syntax/" data-v-b7f2240f>Cron syntax</a><a href="./en/docs/migration/" data-v-b7f2240f>Migration</a><!--]--></nav><article class="article" data-v-b7f2240f><!--[--><!--[--><div class="prose" data-v-b7f2240f><h1>Component and function API</h1>
+<p>The default export and the named export <code>VCrontab</code> both refer to the same component. Import the stylesheet separately when using the editor. You can skip the stylesheet if you only need to parse expressions, format fields, or calculate run times.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { VCrontab, parseCron, formatCron, nextRuns } from &#39;vcrontab&#39;
+import type { Field, CronFields, CronLocale } from &#39;vcrontab&#39;
+import &#39;vcrontab/style.css&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>Props</h2>
+<p>All props are optional. If you omit the expression, the editor starts at <code>* * * * * ?</code> (every second). <strong>Reset</strong> restores this default.</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modelValue</code></td>
+<td><code>string</code></td>
+<td>Keeps the expression in sync through <code>v-model</code>. Takes precedence over <code>expression</code>.</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td><code>string</code></td>
+<td>Supplies the expression when <code>modelValue</code> is absent. Use this to save changes only on confirmation.</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>'zh-CN'</code> or <code>'en'</code></td>
+<td>Sets the language of the interface and validation messages. Defaults to <code>'zh-CN'</code>.</td>
+</tr>
+<tr>
+<td><code>hideComponent</code></td>
+<td><code>readonly Field[]</code></td>
+<td>Hides the selected field controls and their displayed values while preserving the full expression. Defaults to <code>[]</code>.</td>
+</tr>
+<tr>
+<td><code>showPreview</code></td>
+<td><code>boolean</code></td>
+<td>Shows up to five upcoming runs. Defaults to <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>showActions</code></td>
+<td><code>boolean</code></td>
+<td>Shows the <strong>Confirm</strong> and <strong>Cancel</strong> buttons. Defaults to <code>true</code>.</td>
+</tr>
+</tbody>
+</table></div><p>In templates, you can use kebab-case prop names, as in <code>:show-preview=&quot;false&quot;</code>. Keep the leading <code>:</code> to pass a Boolean. Without it, Vue passes a string.</p>
+<h2>Events</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Event</th>
+<th>Payload</th>
+<th>When it fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update:modelValue</code></td>
+<td><code>string</code></td>
+<td>The user makes a valid change or applies an edited expression. Vue uses this event to update <code>v-model</code>.</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td><code>string</code></td>
+<td>The user clicks <strong>Confirm</strong>. The payload contains the full expression.</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>None</td>
+<td>The user clicks <strong>Cancel</strong>, or the editor has just emitted <code>fill</code>. The parent can close the dialog in response.</td>
+</tr>
+</tbody>
+</table></div><p>With <code>v-model</code>, the parent already has the latest changes when the user clicks <strong>Cancel</strong>. To discard unsaved edits on cancellation, follow the <a href="./en/docs/guide/">dialog example</a>.</p>
+<h2>Field types</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>type Field = &#39;second&#39; | &#39;min&#39; | &#39;hour&#39; | &#39;day&#39; | &#39;month&#39; | &#39;week&#39; | &#39;year&#39;
+type CronFields = Record&lt;Field, string&gt;
+type CronLocale = &#39;zh-CN&#39; | &#39;en&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Each field holds a string. In a six-field expression, <code>year</code> is <code>''</code>. In a seven-field expression, <code>*</code> in the year field means every year. The <code>hideComponent</code> prop uses the same field names. For example, use <code>month</code> for the month field.</p>
+<h2>parseCron</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function parseCron(expression: string, locale?: CronLocale): CronFields</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Parses six or seven fields and checks numeric ranges, operators, and the combination of day-of-month and day-of-week rules. It accepts extra whitespace between fields and converts English month and weekday abbreviations to numbers. Invalid input throws an <code>Error</code>. The second argument selects the language of error messages and defaults to <code>'zh-CN'</code>.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { parseCron } from &#39;vcrontab&#39;
+
+const fields = parseCron(&#39;0 30 8 ? JAN,MAR MON-FRI&#39;, &#39;en&#39;)
+// fields.month === &#39;1,3&#39;
+// fields.week === &#39;2-6&#39;
+// fields.year === &#39;&#39;</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>formatCron</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function formatCron(fields: CronFields): string</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Joins the fields in cron order and omits an empty year. This function skips validation. When working with external input, use <code>parseCron</code> to validate the result.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { formatCron, parseCron } from &#39;vcrontab&#39;
+
+const fields = parseCron(&#39;0 30 8 ? * MON-FRI&#39;, &#39;en&#39;)
+const updated = formatCron({ ...fields, hour: &#39;9&#39;, year: &#39;2030&#39; })
+// 0 30 9 ? * 2-6 2030</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><h2>nextRuns</h2>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>function nextRuns(
+  expression: string,
+  from?: Date,
+  count?: number,
+  locale?: CronLocale
+): Date[]</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Calculates run times in the local time zone of the browser or server. The result is an array of <code>Date</code> objects in chronological order. Every run is strictly later than <code>from</code>, which defaults to the current time. The default <code>count</code> is <code>5</code>, and you can pass any integer from <code>0</code> to <code>1000</code>. The <code>locale</code> argument only affects error messages and defaults to <code>'zh-CN'</code>.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { nextRuns } from &#39;vcrontab&#39;
+
+const from = new Date(2030, 0, 1, 9, 0, 0)
+const runs = nextRuns(&#39;0 */15 * * * ?&#39;, from, 3, &#39;en&#39;)
+console.log(runs.map(date =&gt; date.getMinutes())) // [15, 30, 45]</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>Invalid expressions or arguments throw an error. A valid schedule can yield fewer runs than requested. If the specified year has passed or the date never occurs, the result is an empty array.</p>
+</div><!--]--><!--[--><figure class="example" data-v-b7f2240f><figcaption data-v-b7f2240f>TypeScript <button type="button" aria-live="polite" data-v-b7f2240f><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-b7f2240f><rect x="8" y="8" width="13" height="13" rx="2" data-v-b7f2240f></rect><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" data-v-b7f2240f></path></svg> Copy code</button></figcaption><pre tabindex="0" data-v-b7f2240f><code data-v-b7f2240f>import { nextRuns } from &#39;vcrontab&#39;
+
+function preview(expression: string) {
+  try {
+    const [first] = nextRuns(expression, new Date(), 1, &#39;en&#39;)
+    return first ? first.toLocaleString(&#39;en&#39;) : &#39;No upcoming runs&#39;
+  } catch (error) {
+    return error instanceof Error ? error.message : &#39;Check the expression&#39;
+  }
+}</code></pre></figure><!--]--><!--[--><div class="prose" data-v-b7f2240f><p>A browser and a server in different time zones may show different previews. Before deploying, check your scheduler’s time zone and <a href="./en/docs/syntax/">cron syntax</a>.</p>
+</div><!--]--><!--]--><nav class="pager" aria-label="More documentation" data-v-b7f2240f><a href="./en/docs/guide/" data-v-b7f2240f><span data-v-b7f2240f>Previous</span>Get started</a><a class="next" href="./en/docs/syntax/" data-v-b7f2240f><span data-v-b7f2240f>Next</span>Cron syntax</a></nav></article></div></main><footer class="wrap"><span>vCrontab <span class="dot">·</span> MIT License</span><div class="footer-links"><a href="./sitemap.xml">Sitemap</a><a href="./llms.txt" lang="en">llms.txt</a><a href="./en/docs/guide/"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"></path></svg>Vue 3 guide</a></div></footer><!--]--></div>
+  </body>
+</html>

@@ -6,9 +6,9 @@
 
 Build a cron schedule one field at a time or paste an existing expression into this Vue 3 editor. Preview the next five runs as you edit. vCrontab includes English and Chinese interfaces, ships with TypeScript declarations, and works without a UI library.
 
-[Live demo](https://small-stone.github.io/vCrontab/dist/?lang=en) · [Example schedules](https://small-stone.github.io/vCrontab/dist/?lang=en#/examples) · [Getting started](docs/en/guide.md) · [Component and function API](docs/en/api.md) · [Cron syntax](docs/en/syntax.md) · [Migrating from 0.x](docs/en/migration.md)
+[Live demo](https://small-stone.github.io/vCrontab/dist/en/) · [Example schedules](https://small-stone.github.io/vCrontab/dist/en/examples/) · [Getting started](docs/en/guide.md) · [Component and function API](docs/en/api.md) · [Cron syntax](docs/en/syntax.md) · [Migrating from 0.x](docs/en/migration.md)
 
-[![The English vCrontab editor showing a schedule that runs every 15 minutes and the next five run times](assets/vcrontab-en.png)](https://small-stone.github.io/vCrontab/dist/?lang=en)
+[![The English vCrontab editor showing a schedule that runs every 15 minutes and the next five run times](assets/vcrontab-en.png)](https://small-stone.github.io/vCrontab/dist/en/)
 
 ## Use with Vue
 
@@ -107,14 +107,15 @@ npm run dev
 | Command | Purpose |
 | --- | --- |
 | `npm test` | Run the automated tests. |
-| `npm run test:site` | Build the demo site and test interactions and layouts in a local Chrome installation. |
+| `npm run test:site` | Build the site, check static pages and the sitemap, then test interactions and layouts in Chrome. |
+| `npm run test:seo` | Check all 12 built pages, their metadata and internal links. |
 | `npm run typecheck` | Check TypeScript and Vue template types. |
 | `npm run lib` | Build the component library in `lib/`. |
 | `npm run build:site` | Build the demo site and documentation in `dist/`. |
 | `npm run build` | Build both the library and the site. |
 | `npm run preview` | Preview the built site locally. |
 
-GitHub Pages serves the site from the default branch. After changing the component, examples, or documentation, run `npm run build:site` and commit the updated `dist/` directory alongside your changes to keep the existing demo URL up to date.
+GitHub Pages serves the site from the default branch. After changing the component, examples, or documentation, run `npm run build:site` and commit the updated `dist/` directory alongside your changes to keep the demo up to date. The build prerenders both languages and generates the [sitemap](https://small-stone.github.io/vCrontab/dist/sitemap.xml).
 
 ## License
 
