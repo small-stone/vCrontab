@@ -1,5 +1,7 @@
 # vCrontab
 
+[![npm 版本](https://img.shields.io/npm/v/vcrontab)](https://www.npmjs.com/package/vcrontab) [![npm 月下载量](https://img.shields.io/npm/dm/vcrontab)](https://api.npmjs.org/downloads/point/last-month/vcrontab)
+
 **简体中文** · [English](README.en.md)
 
 Vue 3 的 Cron 表达式编辑器。可以按字段设置执行规则，也可以粘贴已有表达式继续编辑，实时预览接下来的 5 次执行时间。支持中文和英文界面，内置 TypeScript 类型，无需安装 UI 组件库。

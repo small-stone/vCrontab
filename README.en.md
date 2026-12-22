@@ -1,5 +1,7 @@
 # vCrontab
 
+[![npm version](https://img.shields.io/npm/v/vcrontab)](https://www.npmjs.com/package/vcrontab) [![Monthly npm downloads](https://img.shields.io/npm/dm/vcrontab)](https://api.npmjs.org/downloads/point/last-month/vcrontab)
+
 [简体中文](README.md) · **English**
 
 Build a cron schedule one field at a time or paste an existing expression into this Vue 3 editor. Preview the next five runs as you edit. vCrontab includes English and Chinese interfaces, ships with TypeScript declarations, and works without a UI library.
