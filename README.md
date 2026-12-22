@@ -1,5 +1,7 @@
 # vCrontab
 
+**简体中文** · [English](README.en.md)
+
 Vue 3 的 Cron 表达式编辑器。可以按字段设置执行规则，也可以粘贴已有表达式继续编辑，实时预览接下来的 5 次执行时间。支持中文和英文界面，内置 TypeScript 类型，无需安装 UI 组件库。
 
 [在线生成器](https://small-stone.github.io/vCrontab/dist/) · [示例库](https://small-stone.github.io/vCrontab/dist/#/examples) · [接入指南](docs/guide.md) · [组件与函数 API](docs/api.md) · [Cron 语法](docs/syntax.md) · [从 0.x 迁移](docs/migration.md)
@@ -31,6 +33,27 @@ const cron = ref('0 30 9 ? * MON-FRI')
 
 上例在周一到周五的 09:30 触发。`v-model` 会同步每次有效修改。如需点击确定后才保存，请改用 [弹窗示例](docs/guide.md)。
 
+## 属性与事件
+
+所有属性均可选。没有提供表达式时，初始值为 `* * * * * ?`，表示每秒执行一次。点击「重置」也会恢复这个值。
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `modelValue` | `string` | 配合 `v-model` 实时同步表达式，优先于 `expression` |
+| `expression` | `string` | 传入已有表达式，配合 `@fill` 在确认时保存 |
+| `locale` | `'zh-CN'` 或 `'en'` | 默认中文，设置 `locale="en"` 切换到英文界面和报错提示 |
+| `hideComponent` | `readonly Field[]` | 隐藏字段的编辑入口和分项值，保留完整表达式，默认显示全部字段 |
+| `showPreview` | `boolean` | 显示接下来最多 5 次执行时间，默认为 `true` |
+| `showActions` | `boolean` | 显示「确定」和「取消」按钮，默认为 `true` |
+
+可用字段为 `second`、`min`、`hour`、`day`、`month`、`week`、`year`。例如，隐藏月份用 `:hide-component="['month']"`。
+
+| 事件 | 参数 | 触发时机 |
+| --- | --- | --- |
+| `update:modelValue` | `string` | 用户通过控件修改规则，或应用有效的手写表达式 |
+| `fill` | `string` | 点击「确定」时返回完整表达式 |
+| `hide` | 无 | 触发 `fill` 后，或点击「取消」时 |
+
 ## 只计算执行时间
 
 ```ts
@@ -41,11 +64,15 @@ const dates = nextRuns('0 0 9 L * ?', start, 3)
 console.log(dates.map(date => date.toLocaleString()))
 ```
 
-结果是本地时间 2030 年 1 月 31 日、2 月 28 日、3 月 31 日的 09:00。组件只生成表达式和预览时间，任务仍需交给调度器执行。
+结果是本地时间 2030 年 1 月 31 日、2 月 28 日、3 月 31 日的 09:00。预览使用本地时区，支持 1970 至 2199 年。组件只生成表达式和预览时间，任务仍需交给调度器执行。
+
+`nextRuns(expression, from, count, locale)` 返回严格晚于 `from` 的 `Date` 数组。起点默认为当前时间，默认返回 5 条，可请求 0 至 1000 条。没有后续执行时间时返回空数组。请核对运行环境和调度器的时区是否一致。
+
+`parseCron(expression)` 解析并校验表达式，无效输入会抛出错误。`formatCron(fields)` 按顺序拼接字段，省略空的年份，不做校验。
 
 ## 表达式约定
 
-使用 Quartz 风格的 6 或 7 个字段，顺序为 `秒 分 时 日 月 周 [年]`。星期从周日（`1`）到周六（`7`）。日和周通常一项写规则，另一项写 `?`。不接受 Unix 的五字段表达式。
+使用 Quartz 风格的 6 或 7 个字段，顺序为 `秒 分 时 日 月 周 [年]`。秒和分为 0–59，时为 0–23，日为 1–31，月为 1–12。星期从周日（`1`）到周六（`7`）。支持 `JAN` 至 `DEC` 和 `SUN` 至 `SAT`。日和周通常一项写规则，另一项写 `?`。不接受 Unix 的五字段表达式。
 
 | 需求 | 表达式 |
 | --- | --- |
