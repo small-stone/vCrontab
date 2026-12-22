@@ -18,3 +18,7 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw*
+
+/lib/
+*.tgz
+.playwright-cli/

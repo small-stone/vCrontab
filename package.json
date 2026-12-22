@@ -1,34 +1,85 @@
 {
   "name": "vcrontab",
-  "version": "0.3.5",
-  "description": "vue 的 cron 组件，支持解析/反解析 cron 表达式，生成最近五次的符合条件时间",
+  "version": "1.0.0",
+  "description": "Vue 3 可视化 Cron 表达式编辑器，支持 Quartz 解析、校验和执行时间预览",
   "author": "smallstone",
   "license": "MIT",
-  "main": "lib/vcrontab.umd.min.js",
+  "type": "module",
+  "files": [
+    "lib/vcrontab.*",
+    "lib/style.css",
+    "lib/index.d.ts",
+    "lib/types.d.ts",
+    "lib/cron",
+    "docs"
+  ],
+  "main": "./lib/vcrontab.cjs",
+  "module": "./lib/vcrontab.js",
+  "types": "./lib/index.d.ts",
+  "style": "./lib/style.css",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/vcrontab.js",
+      "require": "./lib/vcrontab.cjs"
+    },
+    "./style.css": "./lib/style.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
-    "url": "git@github.com:small-stone/vue-crontab.git"
+    "url": "git+https://github.com/small-stone/vCrontab.git"
   },
   "homepage": "https://small-stone.github.io/vCrontab/dist/",
+  "bugs": "https://github.com/small-stone/vCrontab/issues",
   "keywords": [
     "cron",
     "vue",
-    "vuecron",
+    "vue3",
     "crontab",
+    "quartz",
     "vue-crontab"
   ],
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lib": "vue-cli-service build --target lib --name vcrontab --dest lib src/index.js"
+    "dev": "vite",
+    "serve": "vite",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "lib": "vite build --mode library && vue-tsc -p tsconfig.lib.json",
+    "build:site": "vite build",
+    "build": "npm run lib && npm run build:site",
+    "prepack": "npm run lib",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "format": "prettier --write src site tests vite.config.ts",
+    "test:site": "npm run build:site && node tests/site.mjs"
   },
-  "dependencies": {
-    "element-ui": "^2.4.11",
-    "vue": "^2.5.17"
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^3.0.0",
-    "@vue/cli-service": "^5.0.9",
-    "vue-template-compiler": "^2.5.17"
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "jsdom": "^28.0.0",
+    "markdown-it": "^14.1.1",
+    "playwright": "^1.58.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0",
+    "vue": "^3.5.27",
+    "vue-tsc": "^3.2.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 105
   }
 }
